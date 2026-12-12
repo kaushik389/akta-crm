@@ -367,3 +367,17 @@ test("fix 8 · no response holds a phone number or email", async () => {
   assert.ok(!/[A-Za-z0-9._%+-]+@example\.com/i.test(all), "no email in any response");
   assert.ok(responses.length > 50, "the scan covered the whole run");
 });
+
+test('hardening: functions and tables added later start closed to the browser', async () => {
+  const db = await freshDb('akta_test_hardening');
+  try {
+    await db.sql(`create function public.zz_new() returns int language sql as $$ select 1 $$;
+                  create table public.zz_new_t (id int);`);
+    const r = await db.sql(`select has_function_privilege('anon', 'public.zz_new()', 'execute') a,
+                                   has_function_privilege('authenticated', 'public.zz_new()', 'execute') b,
+                                   has_function_privilege('service_role', 'public.zz_new()', 'execute') s,
+                                   has_table_privilege('anon', 'public.zz_new_t', 'select') t,
+                                   has_table_privilege('authenticated', 'public.zz_new_t', 'select') u`);
+    assert.deepEqual(r[0], { a: false, b: false, s: true, t: false, u: false });
+  } finally { await db.end(); }
+});
