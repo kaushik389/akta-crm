@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Akta Wealth CRM · UI mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Akta Wealth logo colours: indigo #1F135A, leaf green #60B74F, sky blue #00B4E2, sage #64975E */
+  --navy:#1F135A; --navy-2:#2C2073; --navy-3:#43378F;
+  --emerald:#2E8B3E; --emerald-pale:#EAF6E6; --leaf:#60B74F; --sage:#64975E;
+  --gold:#00B4E2; --gold-pale:#E6F7FC;
+  --bg:#F6F6FA; --card:#FFFFFF; --line:#E6E4EE; --ink:#1A1633; --muted:#6E6A85;
+  --red:#D14343; --red-pale:#FDECEC; --amber:#C77D02; --amber-pale:#FFF4DE;
+  --blue:#0A7FA8; --blue-pale:#E6F7FC; --grey-pale:#EEF0F3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#d9dde3;font-size:13px}
+.screen{width:1440px;height:900px;display:flex;background:var(--bg);overflow:hidden;margin-bottom:40px}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.side{width:232px;background:var(--navy);color:#D3CFEA;padding:22px 14px;display:flex;flex-direction:column;gap:2px;flex:none}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:2px 8px 22px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#E6C979);display:grid;place-items:center;color:var(--navy);font-weight:800;font-size:17px}
+.brand b{color:#fff;font-size:15px;letter-spacing:.3px;display:block}
+.brand small{color:#A9A3CF;font-size:10.5px;letter-spacing:1.4px}
+.navlabel{font-size:10px;letter-spacing:1.4px;color:#8E86BE;padding:16px 10px 6px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:13.5px}
+.nav i{width:18px;height:18px;border-radius:5px;border:1.6px solid #8E86BE;flex:none}
+.nav.on{background:var(--navy-2);color:#fff}
+.nav.on i{border-color:var(--gold);background:rgba(0,180,226,.22)}
+.nav .ct{margin-left:auto;font-size:11px;background:rgba(255,255,255,.1);padding:1px 7px;border-radius:20px}
+.nav .ct.alert{background:var(--gold);color:var(--navy);font-weight:700}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid var(--navy-2)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--navy-3);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+/* main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:16px;flex:none}
+.top h1{font-size:19px;font-weight:700}
+.search{margin-left:auto;width:330px;height:38px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;padding:0 12px;color:var(--muted);background:var(--bg)}
+.ask{height:38px;padding:0 14px;border-radius:9px;background:var(--gold-pale);border:1px solid #B5E6F5;color:#0A6E8F;display:flex;align-items:center;gap:8px;font-weight:600}
+.bell{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.bell:after{content:"";position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.content{padding:24px 28px;flex:1;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.btn{height:38px;padding:0 16px;border-radius:9px;font-weight:600;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;font-size:13px;white-space:nowrap}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.go{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.btn.sm{height:30px;padding:0 11px;font-size:12px;border-radius:7px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.c-red{background:var(--red-pale);color:var(--red)} .c-amber{background:var(--amber-pale);color:var(--amber)}
+.c-green{background:var(--emerald-pale);color:var(--emerald)} .c-blue{background:var(--blue-pale);color:var(--blue)}
+.c-grey{background:var(--grey-pale);color:var(--muted)} .c-gold{background:var(--gold-pale);color:#0A6E8F}
+.c-navy{background:#E7EDF4;color:var(--navy)}
+.hot{background:#FFE9E0;color:#C2410C}.warm{background:var(--amber-pale);color:var(--amber)}.cold{background:var(--blue-pale);color:var(--blue)}
+.label{font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{padding:16px 18px}
+.tile .v{font-size:28px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
+.tile .s{font-size:12px;color:var(--muted);margin-top:2px}
+.bar{height:6px;border-radius:6px;background:var(--grey-pale);margin-top:10px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--leaf);border-radius:6px}
+/* rows */
+.row{display:flex;align-items:center;gap:14px;padding:13px 18px;border-top:1px solid var(--line)}
+.row:first-child{border-top:none}
+.callbtn{width:36px;height:36px;border-radius:50%;background:var(--emerald);display:grid;place-items:center;flex:none}
+.callbtn:before{content:"";width:17px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat}
+.wabtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:#1E9E5A;font-weight:800;font-size:11px}
+.prod{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--navy);background:#fff}
+/* board */
+.cols{display:flex;gap:14px;height:100%}
+.col{flex:1;min-width:0;background:#EDEFF3;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.colh{display:flex;align-items:center;gap:8px;padding:2px 4px 4px}
+.colh b{font-size:13.5px}
+.colh .n{font-size:11px;background:#fff;border-radius:20px;padding:1px 8px;font-weight:700}
+.colh .conv{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap;font-weight:600}
+.kc{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.kc .nm{font-weight:700;font-size:13.5px}
+.kc .foot{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.mini{width:22px;height:22px;font-size:9px}
+.drop{border:2px dashed var(--emerald);background:rgba(14,138,106,.06);border-radius:11px;height:62px;display:grid;place-items:center;color:var(--emerald);font-weight:700;font-size:12px}
+.seg{display:inline-flex;background:var(--grey-pale);border-radius:9px;padding:3px}
+.seg span{padding:6px 14px;border-radius:7px;font-weight:600;font-size:12.5px;color:var(--muted)}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sel{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;background:#fff;font-size:12.5px;font-weight:500}
+.sel:after{content:"▾";color:var(--muted);font-size:10px}
+/* checks */
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.chk:first-child{border-top:none}
+.tick{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.tick.y{background:var(--emerald-pale);color:var(--emerald)}
+.tick.n{background:var(--red-pale);color:var(--red)}
+.ts{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.msg{display:flex;gap:10px;margin-bottom:12px}
+.msg .who{font-size:10.5px;font-weight:700;width:64px;flex:none;padding-top:2px}
+.msg p{background:var(--bg);border-radius:10px;padding:8px 11px;line-height:1.45;font-size:12.5px}
+.msg.s p{background:#EAF0F7}
+/* phones */
+.phone{width:360px;height:780px;border-radius:44px;background:#0B1520;padding:12px;flex:none;box-shadow:0 20px 50px rgba(31,19,90,.25)}
+.pscreen{width:100%;height:100%;border-radius:34px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#0B1520;z-index:5}
+.pstat{height:44px;flex:none}
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob{border:1.5px solid var(--line);border-radius:11px;padding:11px 10px;font-weight:600;font-size:12.5px;background:#fff;display:flex;align-items:center;gap:8px}
+.ob i{width:9px;height:9px;border-radius:50%;flex:none}
+.ob.on{border-color:var(--emerald);background:var(--emerald-pale);color:var(--emerald)}
+.inp{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.tag{padding:6px 10px;border-radius:20px;border:1px solid var(--line);font-size:11.5px;font-weight:600;background:#fff}
+.tag.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px;display:flex;align-items:center;gap:11px;font-weight:600;font-size:13px}
+.opt .ic{width:34px;height:34px;border-radius:10px;background:var(--gold-pale);display:grid;place-items:center;font-size:15px;flex:none}
+.opt.on{border-color:var(--emerald);background:var(--emerald-pale)}
+table{width:100%;border-collapse:collapse}
+th{white-space:nowrap;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;padding:10px 9px;border-bottom:1px solid var(--line)}
+td{white-space:nowrap;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12.5px}
+td.r,th.r{text-align:right}
+.swatch{height:92px;border-radius:12px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700;font-size:12px}
+</style>
+</head>
+<body>
+
+<!-- ============ SCREEN 1 · TODAY ============ -->
+<section class="screen" id="s1">
+  <aside class="side">
+    <div class="brand"><img src="brand/akta-logo-white.png" alt="Akta Wealth" style="width:170px;display:block"><small>SALES & CLIENT CRM</small></div>
+    <div class="nav on"><i></i>Today<span class="ct alert">23</span></div>
+    <div class="nav"><i></i>Leads<span class="ct">186</span></div>
+    <div class="nav"><i></i>Investments<span class="ct">14</span></div>
+    <div class="nav"><i></i>Calls</div>
+    <div class="nav"><i></i>Follow-ups<span class="ct">9</span></div>
+    <div class="navlabel">Client book</div>
+    <div class="nav"><i></i>Clients & families</div>
+    <div class="nav"><i></i>Renewals & reviews<span class="ct">6</span></div>
+    <div class="navlabel">Performance</div>
+    <div class="nav"><i></i>Results</div>
+    <div class="nav"><i></i>Call review</div>
+    <div class="nav"><i></i>Day report</div>
+    <div class="me"><div class="av">RP</div><div><b style="color:#fff;font-size:12.5px">Riya Patel</b><div style="font-size:11px;color:#A9A3CF">Relationship manager</div></div></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <h1>Today</h1><span class="chip c-green">● Checked in 9:41 am · Surat office</span>
+      <div class="search">Search name, family or city…</div>
+      <div class="ask">✦ Ask anything</div><div class="bell"></div>
+    </div>
+    <div class="content" style="display:grid;grid-template-columns:1fr 360px;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+        <div style="display:flex;align-items:flex-end">
+          <div><div style="font-size:24px;font-weight:800">Good morning, Riya</div>
+          <div class="muted" style="margin-top:3px">Saturday, 12 December · <b style="color:var(--ink)">23 people to call</b> today</div></div>
+          <div class="btn go" style="margin-left:auto;height:44px;padding:0 22px;font-size:14px">▶ Start calling</div>
+        </div>
+        <div class="tiles">
+          <div class="card tile"><div class="label">Calls today</div><div class="v num">18<span style="font-size:16px;color:var(--muted);font-weight:600"> / 40</span></div><div class="bar"><b style="width:45%"></b></div></div>
+          <div class="card tile"><div class="label">Connected</div><div class="v num">11</div><div class="s">61% pick-up rate</div></div>
+          <div class="card tile"><div class="label">Meetings fixed</div><div class="v num">3</div><div class="s">2 at office · 1 home visit</div></div>
+          <div class="card tile"><div class="label">New SIP today</div><div class="v num" style="color:var(--emerald)">₹45,000</div><div class="s">per month · 4 SIPs</div></div>
+        </div>
+        <div class="card" style="flex:1;overflow:hidden">
+          <div style="display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)">
+            <b style="font-size:15px">Call now, in this order</b>
+            <span class="muted" style="margin-left:10px">Overdue first, then due today, proposals, new leads</span>
+          </div>
+          <div class="row"><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:14px">Hetal Desai</b><span class="chip hot">Hot</span><span class="prod">MF SIP</span><span class="prod">TERM</span></div><div class="muted" style="margin-top:3px">Send SIP mandate link for ₹15,000 · Adajan, Surat</div></div><span class="chip c-red">Overdue 2 days</span><div class="wabtn">WA</div><div class="callbtn"></div></div>
+          <div class="row"><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:14px">Jignesh & Komal Patel</b><span class="chip warm">Warm</span><span class="prod">HEALTH</span></div><div class="muted" style="margin-top:3px">Compare family floater ₹10L vs ₹25L · Navsari</div></div><span class="chip c-red">Overdue 1 day</span><div class="wabtn">WA</div><div class="callbtn"></div></div>
+          <div class="row"><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:14px">Mehul Shah</b><span class="chip hot">Hot</span><span class="prod">PMS</span></div><div class="muted" style="margin-top:3px">Confirm 4 pm meeting · wants ₹75L in PMS · Vesu</div></div><span class="chip c-amber">Due today 4:00 pm</span><div class="wabtn">WA</div><div class="callbtn"></div></div>
+          <div class="row"><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:14px">Krupa Naik</b><span class="prod">ELSS</span></div><div class="muted" style="margin-top:3px">Tax-saving query before March · Valsad</div></div><span class="chip c-amber">Due today</span><div class="wabtn">WA</div><div class="callbtn"></div></div>
+          <div class="row"><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:14px">Dr. Nirav Mehta</b><span class="chip hot">Hot</span><span class="prod">SIF</span><span class="prod">MF LUMPSUM</span></div><div class="muted" style="margin-top:3px">Proposal sent 2 days ago · ₹25L · ask for KYC documents</div></div><span class="chip c-green">Proposal sent</span><div class="wabtn">WA</div><div class="callbtn"></div></div>
+          <div class="row"><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:14px">Dhruvi Joshi</b><span class="chip c-grey">From enquiry form</span></div><div class="muted" style="margin-top:3px">“Want to start SIP for my daughter’s education” · Vapi</div></div><span class="chip c-blue">New · 40 min ago</span><div class="wabtn">WA</div><div class="callbtn"></div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="padding:16px;border-color:#F3C4C4;background:#FFF8F8">
+          <b style="color:var(--red);font-size:14px">⚠ 3 leads stuck</b>
+          <div style="margin-top:4px;line-height:1.5">Not moved for 2+ working days. Call them and move each to its next stage.</div>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;font-weight:600"><span>Parth Chauhan · Talking · 4 days</span><span>Bhavna Rana · Meeting · 3 days</span><span>Sanjay Gandhi · New · 2 days</span></div>
+        </div>
+        <div class="card" style="padding:16px;background:var(--gold-pale);border-color:#B5E6F5">
+          <div class="label" style="color:#0A6E8F">✦ Coaching tip · last 7 days</div>
+          <div style="margin-top:8px;line-height:1.55;font-size:13px">You explain products well (8.2/10), but you asked for the next step in only <b>4 of 11</b> calls. End every call with a clear date: “Shall we meet Tuesday at 11?”</div>
+        </div>
+        <div class="card" style="padding:16px;flex:1">
+          <b style="font-size:14px">Client book this week</b>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+            <div style="display:flex;gap:10px;align-items:center"><span class="chip c-amber">Renewal</span><div style="flex:1"><b>Amit Thakkar</b><div class="muted">Health premium ₹28,400 · due 15 Dec</div></div></div>
+            <div style="display:flex;gap:10px;align-items:center"><span class="chip c-red">SIP bounced</span><div style="flex:1"><b>Pooja Vyas</b><div class="muted">₹5,000 SIP · insufficient balance</div></div></div>
+            <div style="display:flex;gap:10px;align-items:center"><span class="chip c-gold">Birthday</span><div style="flex:1"><b>Kiran Bhatt</b><div class="muted">Tomorrow · send a greeting</div></div></div>
+            <div style="display:flex;gap:10px;align-items:center"><span class="chip c-navy">Review</span><div style="flex:1"><b>Desai family</b><div class="muted">Yearly portfolio review due</div></div></div>
+            <div style="display:flex;gap:10px;align-items:center"><span class="chip c-green">Cross-sell</span><div style="flex:1"><b>Rohan Parekh</b><div class="muted">₹40L in MF, no health cover</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2 · PIPELINE BOARD ============ -->
+<section class="screen" id="s2">
+  <aside class="side">
+    <div class="brand"><img src="brand/akta-logo-white.png" alt="Akta Wealth" style="width:170px;display:block"><small>SALES & CLIENT CRM</small></div>
+    <div class="nav"><i></i>Today<span class="ct alert">23</span></div>
+    <div class="nav on"><i></i>Leads<span class="ct">186</span></div>
+    <div class="nav"><i></i>Investments<span class="ct">14</span></div>
+    <div class="nav"><i></i>Calls</div>
+    <div class="nav"><i></i>Follow-ups<span class="ct">9</span></div>
+    <div class="navlabel">Client book</div>
+    <div class="nav"><i></i>Clients & families</div>
+    <div class="nav"><i></i>Renewals & reviews<span class="ct">6</span></div>
+    <div class="navlabel">Performance</div>
+    <div class="nav"><i></i>Results</div>
+    <div class="nav"><i></i>Call review</div>
+    <div class="nav"><i></i>Day report</div>
+    <div class="me"><div class="av">KA</div><div><b style="color:#fff;font-size:12.5px">Owner</b><div style="font-size:11px;color:#A9A3CF">Sees whole team</div></div></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <h1>Leads</h1><span class="muted">186 open leads</span>
+      <div class="seg" style="margin-left:18px"><span>Table</span><span class="on">Board</span></div>
+      <div style="margin-left:auto;display:flex;gap:10px"><div class="btn">⇪ Import CSV</div><div class="btn pri">+ Add lead</div></div>
+    </div>
+    <div style="padding:14px 28px 0;display:flex;gap:10px;align-items:center">
+      <div class="search" style="margin:0;width:260px;height:34px">Search name or company…</div>
+      <span class="sel">Product: All</span><span class="sel">Source: All</span><span class="sel">Heat: All</span><span class="sel">Owner: Everyone</span><span class="sel">City: All</span>
+      <span class="muted" style="margin-left:auto">Sort: <b style="color:var(--ink)">Priority</b></span>
+    </div>
+    <div class="content" style="padding-top:14px">
+      <div class="cols">
+        <div class="col">
+          <div class="colh"><span style="width:9px;height:9px;border-radius:50%;background:var(--blue)"></span><b>New</b><span class="n">42</span><span class="conv">this month</span></div>
+          <div class="kc"><div class="nm">Dhruvi Joshi</div><div style="display:flex;gap:5px"><span class="prod">MF SIP</span><span class="chip c-grey">Enquiry form</span></div><div class="muted">Child education SIP · Vapi</div><div class="foot"><div class="av mini">RP</div>Not contacted · 40 min</div></div>
+          <div class="kc"><div class="nm">Sanjay Gandhi</div><div style="display:flex;gap:5px"><span class="prod">TERM</span><span class="chip c-grey">Referral</span></div><div class="muted">Referred by Mehul Shah</div><div class="foot"><div class="av mini">AK</div>Not contacted · 2 days</div></div>
+          <div class="kc"><div class="nm">Tejal Parmar</div><div style="display:flex;gap:5px"><span class="prod">ELSS</span><span class="chip c-grey">Seminar</span></div><div class="muted">Attended tax-saving seminar</div><div class="foot"><div class="av mini">RP</div>Yesterday</div></div>
+          <div class="muted" style="text-align:center;font-weight:600;padding:4px">Show 39 more</div>
+        </div>
+        <div class="col">
+          <div class="colh"><span style="width:9px;height:9px;border-radius:50%;background:var(--navy-3)"></span><b>Talking</b><span class="n">28</span><span class="conv">54%</span></div>
+          <div class="kc"><div class="nm">Jignesh & Komal Patel</div><div style="display:flex;gap:5px"><span class="chip warm">Warm</span><span class="prod">HEALTH</span></div><div style="color:var(--red);font-weight:600;font-size:12px">Compare floater plans · overdue 1 day</div><div class="foot"><div class="av mini">RP</div>3 calls · last 2 days ago</div></div>
+          <div class="kc"><div class="nm">Parth Chauhan</div><div style="display:flex;gap:5px"><span class="chip cold">Cold</span><span class="prod">MF SIP</span></div><div class="muted">Thinking about ₹3,000 SIP</div><div class="foot"><div class="av mini">AK</div>Stuck 4 days</div></div>
+          <div class="drop">Drop to move here</div>
+          <div class="kc"><div class="nm">Krupa Naik</div><div style="display:flex;gap:5px"><span class="prod">ELSS</span></div><div class="muted">Call today · tax saving</div><div class="foot"><div class="av mini">RP</div>Last week</div></div>
+        </div>
+        <div class="col">
+          <div class="colh"><span style="width:9px;height:9px;border-radius:50%;background:var(--gold)"></span><b>Meeting</b><span class="n">12</span><span class="conv">43%</span></div>
+          <div class="kc" style="box-shadow:0 10px 24px rgba(31,19,90,.18);transform:rotate(-2deg);border-color:var(--emerald)"><div class="nm">Mehul Shah</div><div style="display:flex;gap:5px"><span class="chip hot">Hot</span><span class="prod">PMS</span></div><div class="muted">Meeting today 4 pm · ₹75L</div><div class="foot"><div class="av mini">KA</div>Dragging…</div></div>
+          <div class="kc"><div class="nm">Bhavna Rana</div><div style="display:flex;gap:5px"><span class="chip warm">Warm</span><span class="prod">MF SIP</span><span class="prod">TERM</span></div><div class="muted">Home visit · Bharuch</div><div class="foot"><div class="av mini">AK</div>Stuck 3 days</div></div>
+        </div>
+        <div class="col">
+          <div class="colh"><span style="width:9px;height:9px;border-radius:50%;background:#0A6E8F"></span><b>Proposal</b><span class="n">9</span><span class="conv">₹1.4 Cr</span></div>
+          <div class="kc"><div class="nm">Dr. Nirav Mehta</div><div style="display:flex;gap:5px"><span class="chip hot">Hot</span><span class="prod">SIF</span><span class="prod">MF</span></div><div style="font-weight:700">₹25,00,000 lumpsum</div><div class="muted">Waiting for KYC documents</div><div class="foot"><div class="av mini">KA</div>2 days ago</div></div>
+          <div class="kc"><div class="nm">Hetal Desai</div><div style="display:flex;gap:5px"><span class="chip hot">Hot</span><span class="prod">MF SIP</span></div><div style="font-weight:700">₹15,000 / month SIP</div><div style="color:var(--red);font-weight:600;font-size:12px">Send mandate link · overdue 2 days</div><div class="foot"><div class="av mini">RP</div>3 days ago</div></div>
+        </div>
+        <div class="col">
+          <div class="colh"><span style="width:9px;height:9px;border-radius:50%;background:var(--emerald)"></span><b>Invested</b><span class="n">31</span><span class="conv" style="color:var(--emerald);font-weight:700">₹1.2 Cr</span></div>
+          <div class="kc" style="border-left:3px solid var(--emerald)"><div class="nm">Amit Thakkar</div><div style="display:flex;gap:5px"><span class="prod">AIF</span></div><div style="font-weight:700;color:var(--emerald)">₹1,00,00,000 · Cat III AIF</div><div class="foot"><div class="av mini">KA</div>Approved 10 Dec</div></div>
+          <div class="kc" style="border-left:3px solid var(--emerald)"><div class="nm">Pooja Vyas</div><div style="display:flex;gap:5px"><span class="prod">MF SIP</span><span class="prod">HEALTH</span></div><div style="font-weight:700;color:var(--emerald)">₹8,000 SIP + ₹22,600 premium</div><div class="foot"><div class="av mini">RP</div>8 Dec</div></div>
+        </div>
+        <div class="col" style="flex:.62">
+          <div class="colh"><b>Not now</b><span class="n">17</span></div>
+          <div class="kc" style="padding:9px"><div class="nm" style="font-size:12.5px">Rakesh Soni</div><div class="muted" style="font-size:11px">Try again 5 Jan</div></div>
+          <div class="kc" style="padding:9px"><div class="nm" style="font-size:12.5px">Nisha Kapadia</div><div class="muted" style="font-size:11px">Try again 20 Dec</div></div>
+          <div class="colh" style="margin-top:8px"><b>Lost</b><span class="n">23</span></div>
+          <div class="kc" style="padding:9px"><div class="nm" style="font-size:12.5px">Vipul Rathod</div><div class="muted" style="font-size:11px">Went with bank RM</div></div>
+          <div class="muted" style="text-align:center;font-weight:600;font-size:11.5px">Show all</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 3 · LEAD PROFILE + AI CALL REVIEW ============ -->
+<section class="screen" id="s3">
+  <aside class="side">
+    <div class="brand"><img src="brand/akta-logo-white.png" alt="Akta Wealth" style="width:170px;display:block"><small>SALES & CLIENT CRM</small></div>
+    <div class="nav"><i></i>Today<span class="ct alert">23</span></div>
+    <div class="nav on"><i></i>Leads<span class="ct">186</span></div>
+    <div class="nav"><i></i>Investments<span class="ct">14</span></div>
+    <div class="nav"><i></i>Calls</div>
+    <div class="nav"><i></i>Follow-ups<span class="ct">9</span></div>
+    <div class="navlabel">Client book</div>
+    <div class="nav"><i></i>Clients & families</div>
+    <div class="nav"><i></i>Renewals & reviews<span class="ct">6</span></div>
+    <div class="navlabel">Performance</div>
+    <div class="nav"><i></i>Results</div>
+    <div class="nav"><i></i>Call review</div>
+    <div class="nav"><i></i>Day report</div>
+    <div class="me"><div class="av">RP</div><div><b style="color:#fff;font-size:12.5px">Riya Patel</b><div style="font-size:11px;color:#A9A3CF">Relationship manager</div></div></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <span class="muted">Leads ›</span><h1>Hetal Desai</h1><span class="chip hot">Hot</span><span class="chip c-gold">Proposal</span>
+      <div style="margin-left:auto;display:flex;gap:10px"><div class="btn">WhatsApp</div><div class="btn">Move stage</div><div class="btn go">Call  ••••• 43210</div></div>
+    </div>
+    <div class="content" style="display:grid;grid-template-columns:300px 1fr 330px;gap:18px">
+      <!-- left -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card" style="padding:16px">
+          <div class="label">Journey</div>
+          <div style="display:flex;gap:4px;margin:12px 0 6px">
+            <span style="flex:1;height:6px;border-radius:4px;background:var(--emerald)"></span><span style="flex:1;height:6px;border-radius:4px;background:var(--emerald)"></span><span style="flex:1;height:6px;border-radius:4px;background:var(--emerald)"></span><span style="flex:1;height:6px;border-radius:4px;background:var(--gold)"></span><span style="flex:1;height:6px;border-radius:4px;background:var(--grey-pale)"></span>
+          </div>
+          <div class="muted" style="font-size:11px;display:flex;justify-content:space-between"><span>New</span><span>Talking</span><span>Meeting</span><span>Proposal</span><span>Invested</span></div>
+        </div>
+        <div class="card" style="padding:16px;line-height:1.9">
+          <div class="label" style="margin-bottom:6px">Profile</div>
+          <div><span class="muted">Age · Job</span> &nbsp;34 · Software engineer</div>
+          <div><span class="muted">City</span> &nbsp;Adajan, Surat</div>
+          <div><span class="muted">Income</span> &nbsp;₹1.5 – 2.5 L / month</div>
+          <div><span class="muted">Risk profile</span> &nbsp;<span class="chip c-amber">Moderately high</span></div>
+          <div><span class="muted">KYC</span> &nbsp;<span class="chip c-green">✓ Verified</span></div>
+          <div><span class="muted">Source</span> &nbsp;Instagram · enquiry form</div>
+          <div><span class="muted">Owner</span> &nbsp;Riya Patel</div>
+        </div>
+        <div class="card" style="padding:16px">
+          <div class="label" style="margin-bottom:10px">Family</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;gap:9px;align-items:center"><div class="av mini" style="background:var(--gold)">HD</div><b>Hetal</b><span class="muted">self</span></div>
+            <div style="display:flex;gap:9px;align-items:center"><div class="av mini">KD</div><b>Kunal</b><span class="muted">husband · existing client</span></div>
+            <div style="display:flex;gap:9px;align-items:center"><div class="av mini">AD</div><b>Aarav</b><span class="muted">son, 6 · education goal</span></div>
+          </div>
+        </div>
+        <div class="card" style="padding:16px;background:var(--navy);color:#fff;border:none">
+          <div class="label" style="color:var(--gold)">✦ Call brief</div>
+          <div style="margin-top:8px;line-height:1.55">Opener: “Hetal ji, the ₹15,000 SIP plan for Aarav’s education is ready. Shall I send the mandate link now?”</div>
+        </div>
+      </div>
+      <!-- middle: AI call review -->
+      <div class="card" style="padding:18px;display:flex;flex-direction:column;min-width:0">
+        <div style="display:flex;align-items:center;gap:10px">
+          <b style="font-size:15px">Last call · AI review</b><span class="muted">9 Dec · 6 min 42 s · Riya</span>
+          <div style="margin-left:auto;display:flex;align-items:baseline;gap:4px"><span style="font-size:30px;font-weight:800;color:var(--emerald)" class="num">8</span><span class="muted" style="font-weight:700">/ 10</span></div>
+        </div>
+        <div style="margin-top:10px;background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:12px">
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:11px">▶</div>
+          <div style="flex:1;height:26px;background:repeating-linear-gradient(90deg,var(--navy-3) 0 2px,transparent 2px 5px);opacity:.35;border-radius:3px"></div>
+          <span class="muted num">2:14 / 6:42</span>
+        </div>
+        <div style="margin-top:12px;line-height:1.55">Hetal wants to save for her son’s education and liked the ₹15,000 SIP split across 3 funds. She will start once her husband agrees. Asked to compare with a bank FD.</div>
+        <div style="display:flex;gap:6px;margin-top:10px"><span class="chip c-navy">child education</span><span class="chip c-navy">compared to FD</span><span class="chip c-navy">spouse decides</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px">
+          <div>
+            <div class="label" style="margin-bottom:4px">5 sales steps</div>
+            <div class="chk"><span class="tick y">✓</span>Understood the goal<span class="ts">0:32</span></div>
+            <div class="chk"><span class="tick y">✓</span>Checked risk & time horizon<span class="ts">1:40</span></div>
+            <div class="chk"><span class="tick y">✓</span>Explained plan & costs<span class="ts">2:55</span></div>
+            <div class="chk"><span class="tick y">✓</span>Handled the concern (FD)<span class="ts">4:10</span></div>
+            <div class="chk"><span class="tick n">✕</span>Asked for a firm next step<span class="ts">—</span></div>
+          </div>
+          <div>
+            <div class="label" style="margin-bottom:4px">Compliance check</div>
+            <div class="chk"><span class="tick y">✓</span>No guaranteed returns promised</div>
+            <div class="chk"><span class="tick y">✓</span>Said “subject to market risk”</div>
+            <div class="chk"><span class="tick y">✓</span>Suitability matches risk profile</div>
+            <div class="chk"><span class="tick n">!</span>Exit load not mentioned</div>
+            <div class="chk"><span class="tick y">✓</span>No pressure tactics</div>
+          </div>
+        </div>
+        <div class="label" style="margin:16px 0 10px">Transcript</div>
+        <div style="overflow:hidden;flex:1">
+          <div class="msg s"><span class="who" style="color:var(--navy)">RIYA</span><p>So for Aarav’s college in 12 years, around ₹15,000 a month spread across three funds should get you close to the goal.</p></div>
+          <div class="msg"><span class="who muted">HETAL</span><p>But my bank FD gives me 7%, no risk. Why should I take market risk?</p></div>
+          <div class="msg s"><span class="who" style="color:var(--navy)">RIYA</span><p>Fair question. Mutual funds are subject to market risk, so let me show you how both have done over 12-year periods…</p></div>
+        </div>
+      </div>
+      <!-- right -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card" style="padding:16px;border-left:3px solid var(--red)">
+          <div class="label">Next step</div>
+          <div style="font-weight:700;margin-top:6px;font-size:14px">Send SIP mandate link</div>
+          <div style="color:var(--red);font-weight:600;margin-top:3px">Was due 10 Dec · overdue 2 days</div>
+          <div class="muted" style="margin-top:6px;font-size:11.5px">Set by Riya · the AI suggestion never overwrites this</div>
+        </div>
+        <div class="card" style="padding:16px">
+          <div class="label" style="margin-bottom:8px">Proposal</div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0"><span>MF SIP · 3 funds</span><b>₹15,000/m</b></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px dashed var(--line)"><span>Term plan ₹1 Cr</span><b>₹14,200/yr</b></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px dashed var(--line)"><span class="muted">Status</span><span class="chip c-amber">Waiting for mandate</span></div>
+        </div>
+        <div class="card" style="padding:16px;flex:1">
+          <div class="label" style="margin-bottom:10px">History</div>
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:12.5px">
+            <div><b>Moved to Proposal</b><div class="muted">9 Dec · Riya · “Sent plan PDF on WhatsApp”</div></div>
+            <div><b>Meeting at office</b><div class="muted">6 Dec · 45 min · with husband</div></div>
+            <div><b>Moved to Talking</b><div class="muted">2 Dec · Riya</div></div>
+            <div><b>Enquiry form</b><div class="muted">1 Dec · Instagram · “Child education SIP”</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 4 · PHONE ============ -->
+<section class="screen" id="s4" style="background:linear-gradient(160deg,#EEF2F6,#E3E9F0);justify-content:center;align-items:center;gap:56px">
+  <!-- phone 1: Today -->
+  <div class="phone"><div class="pscreen"><div class="notch"></div><div class="pstat"></div>
+    <div style="padding:6px 18px 12px;display:flex;align-items:center;gap:10px"><img src="brand/akta-mark.png" alt="" style="height:30px"><b style="font-size:16px">Today</b><span class="chip c-green" style="margin-left:auto">Checked in</span></div>
+    <div style="padding:0 18px"><div style="font-size:19px;font-weight:800">23 people to call</div><div class="muted">18 of 40 calls · 11 connected</div><div class="bar" style="margin-top:8px"><b style="width:45%"></b></div></div>
+    <div class="btn go" style="margin:14px 18px;height:46px;justify-content:center;font-size:14px">▶ Start calling</div>
+    <div style="padding:0 12px;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="padding:12px;display:flex;gap:10px;align-items:center"><div style="flex:1"><b>Hetal Desai</b><div class="muted" style="font-size:11.5px">Send SIP mandate link</div><span class="chip c-red" style="margin-top:5px">Overdue 2 days</span></div><div class="callbtn"></div></div>
+      <div class="card" style="padding:12px;display:flex;gap:10px;align-items:center"><div style="flex:1"><b>Jignesh Patel</b><div class="muted" style="font-size:11.5px">Compare floater plans</div><span class="chip c-red" style="margin-top:5px">Overdue 1 day</span></div><div class="callbtn"></div></div>
+      <div class="card" style="padding:12px;display:flex;gap:10px;align-items:center"><div style="flex:1"><b>Mehul Shah</b><div class="muted" style="font-size:11.5px">Confirm 4 pm PMS meeting</div><span class="chip c-amber" style="margin-top:5px">Due today</span></div><div class="callbtn"></div></div>
+      <div class="card" style="padding:12px;display:flex;gap:10px;align-items:center"><div style="flex:1"><b>Dhruvi Joshi</b><div class="muted" style="font-size:11.5px">Child education SIP</div><span class="chip c-blue" style="margin-top:5px">New</span></div><div class="callbtn"></div></div>
+    </div>
+    <div style="margin-top:auto;height:64px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:10.5px;font-weight:600;color:var(--muted)"><span style="color:var(--navy)">● Today</span><span>Leads</span><span>Calls</span><span>Clients</span><span>More</span></div>
+  </div></div>
+
+  <!-- phone 2: After the call -->
+  <div class="phone"><div class="pscreen" style="background:rgba(31,19,90,.55)"><div class="notch"></div>
+    <div style="margin-top:auto;background:#fff;border-radius:26px 26px 0 0;padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px">
+      <div style="width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto"></div>
+      <div style="display:flex;align-items:center"><div><div class="label">Call ended · 6:42</div><b style="font-size:17px">Hetal Desai</b></div><span class="chip hot" style="margin-left:auto">Hot</span></div>
+      <div class="label">How did it go?</div>
+      <div class="outc">
+        <div class="ob on"><i style="background:var(--emerald)"></i>Interested</div>
+        <div class="ob"><i style="background:var(--gold)"></i>Meeting fixed</div>
+        <div class="ob"><i style="background:var(--amber)"></i>Call back</div>
+        <div class="ob"><i style="background:#0A6E8F"></i>Proposal sent</div>
+        <div class="ob"><i style="background:var(--emerald)"></i>Invested</div>
+        <div class="ob"><i style="background:var(--blue)"></i>Not now</div>
+        <div class="ob"><i style="background:var(--muted)"></i>No answer</div>
+        <div class="ob"><i style="background:var(--red)"></i>Not interested</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag on">Spouse decides</span><span class="tag">Compared to FD</span><span class="tag on">Child goal</span><span class="tag">Tax saving</span></div>
+      <div class="inp" style="height:58px">Note: Will confirm with husband tonight…</div>
+      <div style="display:flex;gap:8px"><div class="inp" style="flex:1;color:var(--ink);font-weight:600">Next: Send mandate</div><div class="inp" style="color:var(--ink);font-weight:600">Mon 14 Dec</div></div>
+      <div class="inp" style="border-style:dashed;text-align:center">＋ Attach call recording (optional)</div>
+      <div style="display:flex;gap:8px"><div class="btn" style="flex:1;justify-content:center;height:46px">Save</div><div class="btn go" style="flex:1.4;justify-content:center;height:46px">Save & call next ›</div></div>
+    </div>
+  </div></div>
+
+  <!-- phone 3: Public enquiry form -->
+  <div class="phone"><div class="pscreen" style="background:#fff"><div class="notch"></div><div class="pstat"></div>
+    <div style="padding:6px 20px;display:flex;align-items:center;gap:10px"><img src="brand/akta-logo.png" alt="Akta Wealth" style="height:34px"><span style="margin-left:auto;font-size:11.5px;font-weight:700"><span style="color:var(--navy)">EN</span> · <span class="muted">ગુજ</span> · <span class="muted">हिं</span></span></div>
+    <div style="padding:14px 20px 0"><div style="display:flex;gap:5px"><span style="flex:1;height:5px;border-radius:4px;background:var(--emerald)"></span><span style="flex:1;height:5px;border-radius:4px;background:var(--emerald)"></span><span style="flex:1;height:5px;border-radius:4px;background:var(--emerald)"></span><span style="flex:1;height:5px;border-radius:4px;background:var(--grey-pale)"></span></div>
+    <div class="label" style="margin-top:14px">Step 3 of 4</div>
+    <div style="font-size:20px;font-weight:800;margin-top:4px;line-height:1.25">What would you like help with?</div>
+    <div class="muted" style="margin-top:4px">Pick all that apply</div></div>
+    <div style="padding:14px 20px;display:flex;flex-direction:column;gap:8px">
+      <div class="opt on"><span class="ic">📈</span>Start a SIP</div>
+      <div class="opt on"><span class="ic">🎓</span>Child education plan</div>
+      <div class="opt"><span class="ic">🧾</span>Save tax (ELSS)</div>
+      <div class="opt"><span class="ic">🛡️</span>Health or term insurance</div>
+      <div class="opt"><span class="ic">🌴</span>Retirement plan</div>
+      <div class="opt"><span class="ic">💼</span>PMS / AIF / SIF (₹10 L+)</div>
+    </div>
+    <div class="btn pri" style="margin:4px 20px;height:48px;justify-content:center;font-size:14px">Next ›</div>
+    <div class="muted" style="font-size:9.5px;padding:10px 20px;line-height:1.45;text-align:center">AMFI-registered Mutual Fund Distributor · ARN-XXXXXX<br>Mutual fund investments are subject to market risks, read all scheme related documents carefully.</div>
+  </div></div>
+</section>
+
+<!-- ============ SCREEN 5 · OWNER DASHBOARD ============ -->
+<section class="screen" id="s5">
+  <aside class="side">
+    <div class="brand"><img src="brand/akta-logo-white.png" alt="Akta Wealth" style="width:170px;display:block"><small>SALES & CLIENT CRM</small></div>
+    <div class="nav on"><i></i>Owner dashboard</div>
+    <div class="nav"><i></i>Today</div>
+    <div class="nav"><i></i>Leads<span class="ct">186</span></div>
+    <div class="nav"><i></i>Investments<span class="ct alert">3</span></div>
+    <div class="nav"><i></i>Calls</div>
+    <div class="navlabel">Client book</div>
+    <div class="nav"><i></i>Clients & families</div>
+    <div class="nav"><i></i>Renewals & reviews<span class="ct">6</span></div>
+    <div class="navlabel">Performance</div>
+    <div class="nav"><i></i>Results</div>
+    <div class="nav"><i></i>Call review</div>
+    <div class="nav"><i></i>Day reports</div>
+    <div class="navlabel">Admin</div>
+    <div class="nav"><i></i>Team & access</div>
+    <div class="nav"><i></i>Settings</div>
+    <div class="me"><div class="av" style="background:var(--gold);color:var(--navy)">KA</div><div><b style="color:#fff;font-size:12.5px">Owner</b><div style="font-size:11px;color:#A9A3CF">Founder</div></div></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <h1>Owner dashboard</h1><div class="seg" style="margin-left:14px"><span>Today</span><span>Week</span><span class="on">December</span><span>FY 26-27</span></div>
+      <div class="search" style="width:400px;background:var(--gold-pale);border-color:#B5E6F5;color:#0A6E8F">✦ Ask: “Which leads did Riya not call this week?”</div>
+    </div>
+    <div class="content" style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px">
+        <div class="card tile"><div class="label">New SIP book</div><div class="v num" style="color:var(--emerald)">₹4.8 L</div><div class="s">per month · 62 SIPs · goal ₹6 L</div><div class="bar"><b style="width:80%"></b></div></div>
+        <div class="card tile"><div class="label">Lumpsum (MF)</div><div class="v num">₹2.1 Cr</div><div class="s">18 investors</div></div>
+        <div class="card tile"><div class="label">PMS · AIF · SIF</div><div class="v num">₹3.6 Cr</div><div class="s">5 investors</div></div>
+        <div class="card tile"><div class="label">Insurance premium</div><div class="v num">₹6.4 L</div><div class="s">21 policies · 4 renewals due</div></div>
+        <div class="card tile" style="border-color:#B5E6F5;background:var(--gold-pale)"><div class="label" style="color:#0A6E8F">Needs your approval</div><div class="v num">3</div><div class="s">2 investments · 1 lead reassign</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:16px;flex:1;min-height:0">
+        <div class="card" style="overflow:hidden">
+          <div style="display:flex;align-items:center;padding:14px 18px"><b style="font-size:15px">Team results · December</b><div class="btn sm" style="margin-left:auto">Export CSV</div></div>
+          <table>
+            <tr><th>Person</th><th class="r">Calls</th><th class="r">Connected</th><th class="r">Talk time</th><th class="r">Meetings</th><th class="r">Invested</th><th class="r">New SIP</th><th class="r">AI score</th><th>Attendance</th></tr>
+            <tr><td><div style="display:flex;gap:9px;align-items:center"><div class="av mini">RP</div><b>Riya Patel</b></div></td><td class="r num">612</td><td class="r num">371</td><td class="r num">31 h</td><td class="r num">24</td><td class="r num">11</td><td class="r num" style="color:var(--emerald);font-weight:700">₹1.9 L</td><td class="r"><span class="chip c-green">7.8</span></td><td><span class="chip c-green">10 / 10 days</span></td></tr>
+            <tr><td><div style="display:flex;gap:9px;align-items:center"><div class="av mini">AK</div><b>Arjun Kansara</b></div></td><td class="r num">540</td><td class="r num">290</td><td class="r num">22 h</td><td class="r num">15</td><td class="r num">7</td><td class="r num" style="color:var(--emerald);font-weight:700">₹1.1 L</td><td class="r"><span class="chip c-amber">6.4</span></td><td><span class="chip c-amber">8 / 10 days</span></td></tr>
+            <tr><td><div style="display:flex;gap:9px;align-items:center"><div class="av mini">SM</div><b>Sneha Modi</b></div></td><td class="r num">488</td><td class="r num">302</td><td class="r num">27 h</td><td class="r num">19</td><td class="r num">9</td><td class="r num" style="color:var(--emerald);font-weight:700">₹1.3 L</td><td class="r"><span class="chip c-green">7.2</span></td><td><span class="chip c-green">10 / 10 days</span></td></tr>
+            <tr><td><div style="display:flex;gap:9px;align-items:center"><div class="av mini" style="background:var(--gold);color:var(--navy)">KA</div><b>Owner</b></div></td><td class="r num">96</td><td class="r num">80</td><td class="r num">14 h</td><td class="r num">12</td><td class="r num">4</td><td class="r num" style="color:var(--emerald);font-weight:700">₹0.5 L</td><td class="r"><span class="chip c-green">8.6</span></td><td class="muted">—</td></tr>
+          </table>
+          <div style="padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <div class="label" style="margin-bottom:10px">Funnel</div>
+              <div style="display:flex;flex-direction:column;gap:7px;font-size:12px">
+                <div style="display:flex;align-items:center;gap:10px"><span style="width:84px">Calls</span><span style="height:16px;width:100%;background:var(--navy);border-radius:4px"></span><b class="num">1,736</b></div>
+                <div style="display:flex;align-items:center;gap:10px"><span style="width:84px">Connected</span><span style="height:16px;width:60%;background:var(--navy-3);border-radius:4px"></span><b class="num">1,043</b></div>
+                <div style="display:flex;align-items:center;gap:10px"><span style="width:84px">Meetings</span><span style="height:16px;width:18%;background:var(--gold);border-radius:4px"></span><b class="num">70</b></div>
+                <div style="display:flex;align-items:center;gap:10px"><span style="width:84px">Invested</span><span style="height:16px;width:9%;background:var(--emerald);border-radius:4px"></span><b class="num">31</b></div>
+              </div>
+            </div>
+            <div>
+              <div class="label" style="margin-bottom:10px">Biggest leaks</div>
+              <div style="line-height:1.7;font-size:12.5px">
+                <div>• <b>58%</b> of calls end without a next date</div>
+                <div>• <b>9 proposals</b> waiting on KYC for 5+ days</div>
+                <div>• <b>Arjun</b>: 2 missed check-ins, 6 stuck leads</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card" style="padding:16px">
+            <b style="font-size:14px">Pipeline by product</b>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+              <div><div style="display:flex;justify-content:space-between"><span>Mutual funds</span><b>₹2.4 Cr</b></div><div class="bar"><b style="width:70%;background:var(--navy)"></b></div></div>
+              <div><div style="display:flex;justify-content:space-between"><span>PMS</span><b>₹1.5 Cr</b></div><div class="bar"><b style="width:44%;background:var(--navy-3)"></b></div></div>
+              <div><div style="display:flex;justify-content:space-between"><span>AIF</span><b>₹1.0 Cr</b></div><div class="bar"><b style="width:30%;background:var(--gold)"></b></div></div>
+              <div><div style="display:flex;justify-content:space-between"><span>SIF</span><b>₹0.6 Cr</b></div><div class="bar"><b style="width:18%;background:#0A6E8F"></b></div></div>
+              <div><div style="display:flex;justify-content:space-between"><span>Insurance</span><b>₹9.8 L premium</b></div><div class="bar"><b style="width:12%;background:var(--emerald)"></b></div></div>
+            </div>
+          </div>
+          <div class="card" style="padding:16px;flex:1">
+            <b style="font-size:14px">Leads by source</b>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-top:12px">
+              <div style="display:flex;justify-content:space-between"><span>Referrals</span><span><b>48</b> <span class="muted">· 21% invest</span></span></div>
+              <div style="display:flex;justify-content:space-between"><span>Instagram / Meta ads</span><span><b>71</b> <span class="muted">· 6% invest</span></span></div>
+              <div style="display:flex;justify-content:space-between"><span>Investor seminars</span><span><b>39</b> <span class="muted">· 14% invest</span></span></div>
+              <div style="display:flex;justify-content:space-between"><span>Website · SIP calculator</span><span><b>28</b> <span class="muted">· 9% invest</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 6 · COLOUR & STYLE SHEET ============ -->
+<section class="screen" id="s6" style="flex-direction:column;padding:48px 64px;gap:28px;height:640px">
+  <div style="display:flex;align-items:center;gap:14px"><img src="brand/akta-logo.png" alt="Akta Wealth" style="height:64px"><div style="margin-left:14px;padding-left:22px;border-left:1px solid var(--line)"><div style="font-size:26px;font-weight:800">CRM colours & style</div><div class="muted" style="font-size:14px">Taken from the Akta Wealth logo: indigo = trust · green = growth & money in · sky blue = AI and highlights.</div></div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+    <div><div class="swatch" style="background:var(--navy)">Akta indigo</div><div class="muted" style="margin-top:6px">#1F135A · menu, main buttons, headings</div></div>
+    <div><div class="swatch" style="background:linear-gradient(90deg,var(--leaf) 0 50%,var(--emerald) 50%)">Leaf green · growth green</div><div class="muted" style="margin-top:6px">#60B74F logo · #2E8B3E buttons · call, invested, money in</div></div>
+    <div><div class="swatch" style="background:var(--gold);color:var(--navy)">Sky blue</div><div class="muted" style="margin-top:6px">#00B4E2 · AI, highlights, approvals</div></div>
+    <div><div class="swatch" style="background:var(--bg);color:var(--ink);border:1px solid var(--line)">Soft lavender grey</div><div class="muted" style="margin-top:6px">#F6F6FA · page background</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+    <div class="card" style="padding:22px">
+      <div class="label" style="margin-bottom:14px">Status colours (used only on sales screens, one signal per place)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="chip c-red" style="font-size:13px;padding:6px 12px">Overdue</span><span class="chip c-amber" style="font-size:13px;padding:6px 12px">Due today</span><span class="chip c-green" style="font-size:13px;padding:6px 12px">Invested / Proposal</span><span class="chip c-blue" style="font-size:13px;padding:6px 12px">New lead</span><span class="chip c-grey" style="font-size:13px;padding:6px 12px">No date set</span></div>
+      <div class="label" style="margin:20px 0 12px">Lead heat (from AI call review)</div>
+      <div style="display:flex;gap:10px"><span class="chip hot" style="font-size:13px;padding:6px 12px">Hot</span><span class="chip warm" style="font-size:13px;padding:6px 12px">Warm</span><span class="chip cold" style="font-size:13px;padding:6px 12px">Cold</span></div>
+      <div class="label" style="margin:20px 0 12px">Product tags</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="prod" style="font-size:12px">MF SIP</span><span class="prod" style="font-size:12px">MF LUMPSUM</span><span class="prod" style="font-size:12px">ELSS</span><span class="prod" style="font-size:12px">HEALTH</span><span class="prod" style="font-size:12px">TERM</span><span class="prod" style="font-size:12px">PMS</span><span class="prod" style="font-size:12px">AIF</span><span class="prod" style="font-size:12px">SIF</span></div>
+    </div>
+    <div class="card" style="padding:22px">
+      <div class="label" style="margin-bottom:14px">Typography · Plus Jakarta Sans</div>
+      <div style="font-size:30px;font-weight:800;letter-spacing:-.5px">₹4,80,000 new SIP</div>
+      <div style="font-size:18px;font-weight:700;margin-top:8px">Call now, in this order</div>
+      <div style="font-size:14px;margin-top:8px;line-height:1.5">Body text is 13–14 px, clear and friendly. Numbers use Indian format (lakh, crore) and line up in tables.</div>
+      <div class="label" style="margin:20px 0 12px">Buttons</div>
+      <div style="display:flex;gap:10px"><div class="btn pri">Add lead</div><div class="btn go">Call</div><div class="btn">Import CSV</div><div class="ask" style="height:38px">✦ Ask anything</div></div>
+    </div>
+  </div>
+  <div class="muted" style="font-size:13px">Works on desktop, tablet and phone (390 px). Phone numbers are never shown in full on screen: Call and WhatsApp go through the server.</div>
+</section>
+
+</body>
+</html>

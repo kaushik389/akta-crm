@@ -1,0 +1,13 @@
+{
+  "name": "akta-crm",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "settings": "node scripts/gen-settings.mjs",
+    "test:db": "node scripts/gen-settings.mjs && node --test --test-reporter=spec tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "pg": "^8.13.1"
+  }
+}
