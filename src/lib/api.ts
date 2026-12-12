@@ -51,17 +51,17 @@ export interface TodayStats {
 }
 export interface StuckRow { lead_id: number; name: string; stage: Stage; working_days: number }
 export interface InvestmentRow {
-  id: number; lead_id: number; lead_name: string; owner_id: string | null; product_code: string; product_name: string; kind: ProductKind;
+  id: number; lead_id: number; lead_name: string; owner_id: string | null; product_code: string; product_name: string; kind: ProductKind; provider: string;
   amount: number; list_amount: number; custom_amount: boolean; status: "open" | "won" | "lost"; created_at: string;
   approved_total: number; pending_total: number; pending_count: number; last_done_on: string | null;
 }
 export interface EntryRow {
-  id: number; investment_id: number; lead_id: number; lead_name: string; product_code: string; product_name: string; kind: ProductKind;
+  id: number; investment_id: number; lead_id: number; lead_name: string; product_code: string; product_name: string; kind: ProductKind; provider: string;
   amount: number; done_on: string; method: string; note: string; status: "pending" | "approved" | "rejected"; reason: string;
   created_at: string; recorded_by: string | null; recorded_by_name: string | null; decided_by: string | null; decided_at: string | null;
 }
 export interface MoneySummary {
-  month: string; sip_per_month: number; sip_count: number; lumpsum: number; premium: number;
+  month: string; sip_per_month: number; sip_count: number; lumpsum: number; premium: number; loans: number;
   by_product: Record<string, number>; needs_approval: number;
 }
 export interface NoteRow { id: number; lead_id: number; call_id: number | null; by_user: string | null; outcome: string; note: string; tags: string[]; next_step: string; next_step_at: string | null; created_at: string }

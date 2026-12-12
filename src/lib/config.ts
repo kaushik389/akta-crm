@@ -2,21 +2,25 @@
 // The database reads the same file through app_settings (npm run settings).
 import raw from "../../config/business.json";
 
-export type ProductKind = "sip" | "lumpsum" | "premium";
-export interface Product { code: string; name: string; tag: string; kind: ProductKind; unit: string; minAmount: number; listAmount: number }
+export type ProductKind = "sip" | "lumpsum" | "premium" | "loan";
+export interface Product { code: string; name: string; tag: string; kind: ProductKind; unit: string; minAmount: number; listAmount: number;
+  group: string; providers: string[]; providerLabel: string }
 export interface Option { key: string; en: string; gu: string; hi: string; products?: string[] }
 
 export const cfg = raw as unknown as {
-  company: { name: string; shortName: string; tagline: string; region: string; arn: string; amfiDisclaimer: string };
+  company: { name: string; shortName: string; tagline: string; region: string; arn: string; arnHolder: string; amfiDisclaimer: string };
   locale: { timeZone: string; currency: string; moneyLocale: string; countryCode: string; phoneDigits: number; phonePattern: string; workingDays: number[] };
   products: Product[];
   sales: { dailyCallTarget: number; stuckAfterWorkingDays: number; notNowDefaultDays: number; approverRoles: string[]; quickTags: string[];
-           monthlyGoal: { newSipPerMonth: number; lumpsum: number; premium: number } };
+           monthlyGoal: { newSipPerMonth: number; lumpsum: number; premium: number; loans: number } };
   enquiry: { sources: Record<string, string>; whoAreYou: Option[]; incomeBands: Option[]; helpOptions: Option[] };
 };
 
 export const PRODUCTS = cfg.products;
 export const productBy = (code?: string | null) => PRODUCTS.find((p) => p.code === code);
+/** Products in their groups (Mutual funds, Life insurance, ...), in settings order. */
+export const PRODUCT_GROUPS = [...new Set(PRODUCTS.map((p) => p.group))].map((g) => ({ group: g, items: PRODUCTS.filter((p) => p.group === g) }));
+export const arnLine = () => `AMFI-registered Mutual Fund Distributor · ${cfg.company.arn}${cfg.company.arnHolder ? ` · ${cfg.company.arnHolder}` : ""}`;
 export const productTag = (code: string) => productBy(code)?.tag ?? code;
 
 export type Stage = "new" | "talking" | "meeting" | "proposal" | "invested" | "not_now" | "lost";

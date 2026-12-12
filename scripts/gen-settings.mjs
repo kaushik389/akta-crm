@@ -14,7 +14,7 @@ const codes = new Set();
 for (const p of cfg.products) {
   if (!p.code || !p.name) throw new Error("Every product needs a code and a name.");
   if (codes.has(p.code)) throw new Error(`Product code ${p.code} is used twice.`);
-  if (!["sip", "lumpsum", "premium"].includes(p.kind)) throw new Error(`Product ${p.code}: kind must be sip, lumpsum or premium.`);
+  if (!["sip", "lumpsum", "premium", "loan"].includes(p.kind)) throw new Error(`Product ${p.code}: kind must be sip, lumpsum, premium or loan.`);
   codes.add(p.code);
 }
 for (const h of cfg.enquiry.helpOptions) for (const c of h.products) if (!codes.has(c)) throw new Error(`Enquiry option ${h.key} names unknown product ${c}.`);

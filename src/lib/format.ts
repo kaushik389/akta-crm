@@ -17,10 +17,10 @@ export function inrShort(n: number | string | null | undefined) {
 }
 
 export const perUnit = (kind: ProductKind | string) =>
-  kind === "sip" ? " / month" : kind === "premium" ? " / year" : "";
+  kind === "sip" ? " / month" : kind === "premium" ? " / year" : kind === "loan" ? " loan" : "";
 
 export const amountText = (amount: number | string, kind: ProductKind | string) =>
-  inr(amount) + (kind === "sip" ? " / month SIP" : kind === "premium" ? " / year premium" : " lumpsum");
+  inr(amount) + (kind === "sip" ? " / month SIP" : kind === "premium" ? " / year premium" : kind === "loan" ? " loan" : " lumpsum");
 
 /** Today's date (YYYY-MM-DD) where the business is, not in UTC. */
 export const todayISO = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());

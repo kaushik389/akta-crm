@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { cfg } from "@/lib/config";
+import { arnLine, cfg } from "@/lib/config";
 import { Button, Field, Input } from "@/components/ui";
 
 export default function Login() {
@@ -30,7 +30,7 @@ export default function Login() {
           <div className="text-[34px] font-extrabold leading-tight tracking-tight">Call the right person,<br />at the right time.</div>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#D3CFEA]">Leads, calls, investments and client follow-ups for the {cfg.company.name} team in {cfg.company.region}.</p>
         </div>
-        <div className="text-[11.5px] text-navy-ink">AMFI-registered Mutual Fund Distributor · {cfg.company.arn}</div>
+        <div className="text-[11.5px] text-navy-ink">{arnLine()}</div>
         <div className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-sky/10" />
         <div className="pointer-events-none absolute -bottom-32 right-24 size-[360px] rounded-full bg-leaf/10" />
       </div>

@@ -173,7 +173,7 @@ function Money({ lead: l, canWrite }: { lead: LeadRow; canWrite: boolean }) {
         {inv.data.map((i) => (
           <div key={i.id} className="border-t border-dashed border-line py-2.5 first:border-t-0">
             <div className="flex items-start gap-2">
-              <div className="min-w-0 flex-1"><b>{i.product_name}</b><div className="text-[12px] text-muted">Proposed {amountText(i.amount, i.kind)}{i.custom_amount ? " · custom amount" : ""}</div></div>
+              <div className="min-w-0 flex-1"><b>{i.product_name}</b>{i.provider && <span className="ml-1.5 text-[12px] text-muted">· {i.provider}</span>}<div className="text-[12px] text-muted">Proposed {amountText(i.amount, i.kind)}{i.custom_amount ? " · custom amount" : ""}</div></div>
               <Chip tone={i.status === "won" ? "green" : i.status === "lost" ? "red" : "amber"}>{i.status === "won" ? "Invested" : i.status === "lost" ? "Closed" : "Open"}</Chip>
             </div>
             {entries.data?.filter((e) => e.investment_id === i.id).map((e) => (

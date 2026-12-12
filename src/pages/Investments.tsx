@@ -29,10 +29,11 @@ export default function Investments() {
         <div className="flex flex-wrap items-center gap-3">
           <Field label="" className="w-auto"><Input type="month" value={month} max={todayISO().slice(0, 7)} onChange={(e) => e.target.value && setMonth(e.target.value)} className="h-[34px] w-[170px]" aria-label="Month" /></Field>
         </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           <Tile label="New SIP book" value={<span className="text-go">{inrShort(m?.sip_per_month)}</span>} sub={`per month · ${m?.sip_count ?? 0} SIP${m?.sip_count === 1 ? "" : "s"} · goal ${inrShort(goal.newSipPerMonth)}`} pct={m ? (m.sip_per_month / goal.newSipPerMonth) * 100 : 0} />
           <Tile label="Lumpsum · PMS · AIF · SIF" value={inrShort(m?.lumpsum)} sub={`goal ${inrShort(goal.lumpsum)}`} pct={m ? (m.lumpsum / goal.lumpsum) * 100 : 0} />
           <Tile label="Insurance premium" value={inrShort(m?.premium)} sub={`goal ${inrShort(goal.premium)}`} pct={m ? (m.premium / goal.premium) * 100 : 0} />
+          <Tile label="Loans disbursed" value={inrShort(m?.loans)} sub={goal.loans ? `goal ${inrShort(goal.loans)}` : "not counted as investment"} pct={m && goal.loans ? (m.loans / goal.loans) * 100 : 0} />
           <Card className="border-sky-line bg-sky-pale px-[18px] py-4">
             <Label className="text-sky-ink">{me.can_approve ? "Needs your approval" : "Waiting for approval"}</Label>
             <div className="mt-1.5 text-[28px] font-extrabold num">{pending.data?.length ?? "–"}</div>
@@ -79,7 +80,7 @@ function Approvals({ rows, loading, error, canApprove }: { rows?: EntryRow[]; lo
             <div className="flex flex-wrap items-center gap-2"><Link to={`/leads/${e.lead_id}`} className="text-[14px] font-bold hover:underline">{e.lead_name}</Link><ProductTag code={e.product_code} /></div>
             <div className="mt-0.5 text-[12.5px] text-muted">{shortDate(e.done_on)}{e.method ? ` · ${e.method}` : ""} · recorded by {e.recorded_by_name ?? "—"}{e.note ? ` · “${e.note}”` : ""}</div>
           </div>
-          <div className="text-right"><div className="text-[16px] font-extrabold num">{inr(e.amount)}</div><div className="text-[11.5px] text-muted">{e.product_name}{perUnit(e.kind)}</div></div>
+          <div className="text-right"><div className="text-[16px] font-extrabold num">{inr(e.amount)}</div><div className="text-[11.5px] text-muted">{e.product_name}{perUnit(e.kind)}{e.provider ? ` · ${e.provider}` : ""}</div></div>
           {canApprove ? (
             <div className="flex w-full gap-2 sm:w-auto">
               <Button variant="danger" size="sm" className="flex-1 sm:flex-none" onClick={() => setRejecting(e)}>Reject</Button>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
-import { cfg, type Option } from "@/lib/config";
+import { arnLine, cfg, type Option } from "@/lib/config";
 import { SUPABASE_URL } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 import { Button, Input, Textarea } from "@/components/ui";
@@ -143,7 +143,7 @@ export default function Enquiry() {
           </div>
         )}
         <div className="px-5 pb-5 pt-3 text-center text-[10px] leading-relaxed text-muted">
-          AMFI-registered Mutual Fund Distributor · {cfg.company.arn}<br />{cfg.company.amfiDisclaimer}
+          {arnLine()}<br />{cfg.company.amfiDisclaimer}
         </div>
       </div>
     </div>

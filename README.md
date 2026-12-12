@@ -7,7 +7,7 @@ Stack: Supabase (Postgres, Auth, Storage, Edge Functions; Mumbai region) + React
 
 | Path | What it is |
 |---|---|
-| `config/business.json` | **The one settings file**: company, ARN, products, time zone, +91, phone check, enquiry options (EN/ગુજ/हिं), call target, monthly goals, approver role. |
+| `config/business.json` | **The one settings file**: company, ARN, products with their partner companies, time zone, +91, phone check, enquiry options (EN/ગુજ/हिं), call target, monthly goals, approver role. |
 | `supabase/migrations/…01_core_tables.sql` | Tables and who-sees-what (row level security). Phone numbers live in `lead_contacts`, which no browser can read. |
 | `supabase/migrations/…02_actions.sql` | Every write: add lead, move stage, after the call, record / approve / reject investment, import, KYC, check-in, dial token, enquiry. |
 | `supabase/migrations/…03_views_and_access.sql` | Leads list (priority sort), investments with approved totals, Today list, today's numbers, stuck leads, grants. |
@@ -15,6 +15,7 @@ Stack: Supabase (Postgres, Auth, Storage, Edge Functions; Mumbai region) + React
 | `supabase/functions/enquiry` | Public enquiry form: 20 KB cap while reading, honeypot, 5/hour per visitor, 300/day. |
 | `supabase/migrations/…04_hardening.sql` | New functions and tables start closed to the browser. |
 | `supabase/migrations/…05_team_and_edits.sql` | First sign-in becomes owner, later ones wait for approval; Team changes; edit lead; notes; alerts. |
+| `supabase/migrations/…06_products_and_loans.sql` | Loans as their own total (not counted as investment) and the company on each proposal (Bajaj Life, Care Health, HDFC ERGO...). |
 | `src/` | The web app: Today, Leads (table and board), lead profile, After the call, Investments, Import, Team, check-in, public `/enquiry`. |
 | `dev/` | A local copy with demo data, for trying the screens (never your real database). |
 | `tests/` | Tests on a throwaway Postgres. |

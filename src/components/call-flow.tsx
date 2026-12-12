@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { act, api, type LeadRow } from "@/lib/api";
-import { cfg, PRODUCTS, PAY_METHODS, productBy, stageLabel, type Stage } from "@/lib/config";
+import { cfg, PRODUCT_GROUPS, PAY_METHODS, productBy, stageLabel, type Product, type Stage } from "@/lib/config";
 import { addDays, amountText, duration, todayISO, weekdayDate } from "@/lib/format";
 import { useAuth } from "@/lib/auth";
 import { Button, Dialog, Field, Input, Pick, Select, Tag, Textarea } from "./ui";
@@ -150,7 +150,7 @@ function AfterCallDialog({ target, startedAt, nextName, onClose, onNext }: {
             {nextAt && <div className="col-span-2 -mt-1 text-[11.5px] text-muted">On {weekdayDate(nextAt)}</div>}
           </div>
         )}
-        {needsDate && !nextAt && <div className="-mt-2 text-[11.5px] font-medium text-due">{outcome === "meeting_fixed" ? "Pick the meeting date." : "Add the next step and its date."}</div>}
+        {needsDate && !nextAt && !err && <div className="-mt-2 text-[11.5px] font-medium text-due">{outcome === "meeting_fixed" ? "Pick the meeting date." : "Add the next step and its date."}</div>}
         {err && <div className="rounded-lg bg-bad-pale px-3 py-2 text-[12.5px] font-medium text-bad">{err}</div>}
       </div>
     </Dialog>
@@ -158,8 +158,8 @@ function AfterCallDialog({ target, startedAt, nextName, onClose, onNext }: {
 }
 
 // ---------------------------------------------------------------- money fields (proposal / invested)
-export interface MoneyState { product: string; amount: string; entryAmount: string; method: string; on: string }
-export const emptyMoney = (): MoneyState => ({ product: "", amount: "", entryAmount: "", method: "", on: todayISO() });
+export interface MoneyState { product: string; provider: string; amount: string; entryAmount: string; method: string; on: string }
+export const emptyMoney = (): MoneyState => ({ product: "", provider: "", amount: "", entryAmount: "", method: "", on: todayISO() });
 
 /** Returns the payload, or an error message. */
 export function moneyPayload(m: MoneyState, invested: boolean, hasOpen: boolean): Record<string, unknown> | string {
@@ -171,6 +171,7 @@ export function moneyPayload(m: MoneyState, invested: boolean, hasOpen: boolean)
     const min = productBy(m.product)?.minAmount ?? 0;
     if (min && amt < min) return `${productBy(m.product)?.name}: the minimum is ₹${min.toLocaleString("en-IN")}.`;
     out.product = m.product; out.amount = amt;
+    if (m.provider.trim()) out.provider = m.provider.trim();
   }
   if (invested) {
     const e = Number(m.entryAmount);
@@ -194,19 +195,20 @@ export function MoneyFields({ value: m, onChange, invested, open, canApprove }: 
       ) : (
         <div className="grid grid-cols-2 gap-2">
           <Field label="Product">
-            <Select value={m.product} onChange={(e) => set("product", e.target.value)}>
+            <Select value={m.product} onChange={(e) => { const np = productBy(e.target.value); onChange({ ...m, product: e.target.value, provider: np?.providers.length === 1 ? np.providers[0] : "" }); }}>
               <option value="">Pick…</option>
-              {PRODUCTS.map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}
+              {PRODUCT_GROUPS.map((g) => <optgroup key={g.group} label={g.group}>{g.items.map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}</optgroup>)}
             </Select>
           </Field>
-          <Field label={`Proposed amount${p ? ` (${p.unit})` : ""}`} hint={p?.minAmount ? `Minimum ₹${p.minAmount.toLocaleString("en-IN")}` : undefined}>
+          <Field label={`Proposed amount${p ? ` (${p.unit})` : ""}`} hint={p && p.minAmount > 1 ? `Minimum ₹${p.minAmount.toLocaleString("en-IN")}` : undefined}>
             <Input inputMode="numeric" placeholder="₹" value={m.amount} onChange={(e) => set("amount", e.target.value.replace(/[^\d.]/g, ""))} />
           </Field>
+          {p && <ProviderField product={p} value={m.provider} onChange={(v) => set("provider", v)} />}
         </div>
       )}
       {invested && (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          <Field label="Amount invested now">
+          <Field label={p?.kind === "loan" ? "Loan amount disbursed" : p?.kind === "premium" ? "Premium paid now" : "Amount invested now"}>
             <Input inputMode="numeric" placeholder="₹" value={m.entryAmount} onChange={(e) => set("entryAmount", e.target.value.replace(/[^\d.]/g, ""))} />
           </Field>
           <Field label="How">
@@ -222,5 +224,25 @@ export function MoneyFields({ value: m, onChange, invested, open, canApprove }: 
         </div>
       )}
     </div>
+  );
+}
+
+/** Which company: a pick list when the settings name them (Bajaj Life, Care Health...), else free text (an AMC, a bank). */
+export function ProviderField({ product: p, value, onChange }: { product: Product; value: string; onChange: (v: string) => void }) {
+  const listed = p.providers.length > 0;
+  const other = listed && value !== "" && !p.providers.includes(value);
+  return (
+    <Field label={`${p.providerLabel || "Company"}${listed ? "" : " (optional)"}`} className="col-span-2">
+      {listed ? (
+        <div className="flex flex-wrap gap-1.5">
+          {p.providers.map((x) => <Tag key={x} on={value === x} onClick={() => onChange(value === x ? "" : x)}>{x}</Tag>)}
+          {p.providers.length > 1 && <Tag on={other} onClick={() => onChange(other ? "" : " ")}>Other</Tag>}
+          {other && <Input autoFocus value={value.trimStart()} onChange={(e) => onChange(e.target.value || " ")} maxLength={60} placeholder="Company name" className="mt-1" />}
+        </div>
+      ) : (
+        <Input value={value} onChange={(e) => onChange(e.target.value)} maxLength={60}
+          placeholder={p.kind === "loan" ? "e.g. HDFC Bank" : p.group === "Mutual funds" ? "e.g. Parag Parikh Flexi Cap" : "Name"} />
+      )}
+    </Field>
   );
 }
