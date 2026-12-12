@@ -50,9 +50,14 @@ const { ids } = await seedDemo(db);
 const users = Object.fromEntries(PEOPLE.map((p) => [p.email, { id: ids[p.key], email: p.email, name: p.name }]));
 // The real team list (names, designations, branches only: no emails, no sign-ins) so Team → Add can be tried.
 await db.sql(readFileSync(join(root, "supabase/seed/team.sql"), "utf8"));
-for (const [key, branch, title] of [["owner", "Head office", "Owner"], ["admin", "Head office", "Retail Sales Head"],
-  ["riya", "Surat", "Relationship Executive"], ["arjun", "Bardoli", "Associate partner"], ["ops", "Head office", "Back Office Executive"]])
-  if (ids[key]) await db.sql("update profiles set branch = $2, title = $3 where id = $1", [ids[key], branch, title]);
+// Demo people take their row on the team list (designation, branch), as Team → Add would.
+for (const p of PEOPLE) {
+  if (!ids[p.key] || p.pending) continue;
+  const [r] = await db.sql("select title, branch from team_roster where full_name = $1", [p.name]);
+  if (!r) continue;
+  await db.sql("update profiles set title = $2, branch = $3 where id = $1", [ids[p.key], r.title, r.branch]);
+  await db.sql("update team_roster set profile_id = $1, email = $2, added_at = now() where full_name = $3", [ids[p.key], p.email, p.name]);
+}
 await db.sql(`do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'authenticator') then
     create role authenticator login noinherit password 'authenticator-local';

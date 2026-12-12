@@ -4,13 +4,14 @@ import { randomUUID } from "node:crypto";
 
 export const DEMO_PASSWORD = "demo-pass-1";
 
+// Demo staff use the real team's names so the screens read naturally; their emails stay @akta.test.
 export const PEOPLE = [
-  { key: "owner",  email: "owner@akta.test",  name: "Kiran Desai",   role: "owner" },   // first sign-in → owner
-  { key: "admin",  email: "admin@akta.test",  name: "Asha Mehta",    role: "admin" },
-  { key: "riya",   email: "riya@akta.test",   name: "Riya Patel",    role: "caller" },
-  { key: "arjun",  email: "arjun@akta.test",  name: "Arjun Kansara", role: "caller" },
-  { key: "ops",    email: "ops@akta.test",    name: "Sneha Modi",    role: "ops" },
-  { key: "newbie", email: "new@akta.test",    name: "Vivek Joshi",   role: "caller", pending: true },
+  { key: "owner",  email: "owner@akta.test",  name: "Kaushik Patel", role: "owner" },   // first sign-in → owner
+  { key: "admin",  email: "admin@akta.test",  name: "Rakshit Joshi", role: "admin" },
+  { key: "riya",   email: "riya@akta.test",   name: "Riya Pabari",   role: "caller" },
+  { key: "arjun",  email: "arjun@akta.test",  name: "Hiral Desai",   role: "caller" },
+  { key: "ops",    email: "ops@akta.test",    name: "Drashti Kamli", role: "ops" },
+  { key: "newbie", email: "new@akta.test",    name: "Dev Desai",     role: "caller", pending: true },
 ];
 
 // [name, owner, stage, heat, products, city, source, nextStep, nextIn(days, null = none), createdAgo, stageAgo, contactedAgo]
