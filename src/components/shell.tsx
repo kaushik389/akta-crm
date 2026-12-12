@@ -7,7 +7,7 @@ import { Bell, CalendarCheck, IndianRupee, KeyRound, LogOut, MoreHorizontal, Sea
 import { toast } from "sonner";
 import { act, api } from "@/lib/api";
 import { useAuth, useMe } from "@/lib/auth";
-import { BRANCHES, cfg, OPEN_STAGES, ROLE_LABEL } from "@/lib/config";
+import { BRANCHES, branchLabel, cfg, OPEN_STAGES, ROLE_LABEL } from "@/lib/config";
 import { ago, timeOf, todayISO } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
@@ -27,11 +27,14 @@ function useNav(): NavItem[] {
   });
   const pending = useQuery({ queryKey: ["entries", "pending"], queryFn: () => api.entries("pending"), enabled: me.role !== "ops" });
   const team = useQuery({ queryKey: ["team"], queryFn: api.team, enabled: manager });
+  const process = useQuery({ queryKey: ["entries", "process"], queryFn: api.toProcess, enabled: !me.can_approve });
+  // Back office: what is still to process. Sales: entries the back office sent back with a problem.
+  const backOffice = me.role === "ops" || manager ? process.data?.length : process.data?.filter((e) => e.process_status === "problem").length;
 
   const items: NavItem[] = [];
   if (me.role !== "ops") items.push({ to: "/", label: "Today", icon: CalendarCheck, count: queue.data?.length, alert: true });
   items.push({ to: "/leads", label: "Leads", icon: Users, count: open.data });
-  if (me.role !== "ops") items.push({ to: "/investments", label: "Investments", icon: IndianRupee, count: me.can_approve ? pending.data?.length || undefined : undefined, alert: me.can_approve });
+  items.push({ to: "/investments", label: "Investments", icon: IndianRupee, count: (me.can_approve ? pending.data?.length : backOffice) || undefined, alert: true });
   if (manager) {
     items.push({ to: "/import", label: "Import", icon: Upload });
     items.push({ to: "/team", label: "Team", icon: UserCog, count: team.data?.filter((p) => !p.is_active).length || undefined, alert: true });
@@ -246,7 +249,7 @@ function UserMenu() {
       </DM.Trigger>
       <DM.Portal>
         <DM.Content align="end" sideOffset={6} className="z-50 min-w-[220px] rounded-xl border border-line bg-white p-1.5 shadow-xl">
-          <div className="px-3 py-2"><b className="block text-[13px]">{me.full_name}</b><span className="text-[11.5px] text-muted">{me.title || ROLE_LABEL[me.role]}{me.branch ? ` · ${me.branch}` : ""}<br />{me.email}</span></div>
+          <div className="px-3 py-2"><b className="block text-[13px]">{me.full_name}</b><span className="text-[11.5px] text-muted">{me.title || ROLE_LABEL[me.role]}{me.branch ? ` · ${branchLabel(me.branch)}` : ""}<br />{me.email}</span></div>
           <DM.Separator className="my-1 h-px bg-line" />
           <DM.Item onSelect={() => setPw(true)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium outline-none data-[highlighted]:bg-page"><KeyRound className="size-4" />Change password</DM.Item>
           <DM.Item onSelect={() => signOut()} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-bad outline-none data-[highlighted]:bg-bad-pale"><LogOut className="size-4" />Sign out</DM.Item>
@@ -257,5 +260,5 @@ function UserMenu() {
   );
 }
 
-/** "Head office" stays as it is; a branch reads "Surat office". */
-function branchPlace(b: string) { return /office/i.test(b) ? b : `${b} office`; }
+/** "Head office · Valsad" stays as it is; a branch reads "Surat office". */
+function branchPlace(b: string) { return /office/i.test(b) ? branchLabel(b) : `${b} office`; }

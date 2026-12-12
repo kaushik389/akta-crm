@@ -27,7 +27,7 @@ function SignedIn() {
   if (!session) return <Login />;
   if (!me || !me.is_active) return <Pending />;
   if (me.must_change_password) return <SetPassword />;
-  const home = me.role === "ops" ? <Navigate to="/leads" replace /> : <Today />;
+  const home = me.role === "ops" ? <Navigate to="/investments" replace /> : <Today />;
   return (
     <Suspense fallback={<Loading />}>
       <Routes>
@@ -35,7 +35,7 @@ function SignedIn() {
           <Route index element={home} />
           <Route path="leads" element={<Leads />} />
           <Route path="leads/:id" element={<LeadProfile />} />
-          {me.role !== "ops" && <Route path="investments" element={<Investments />} />}
+          <Route path="investments" element={<Investments />} />
           {isManager && <Route path="import" element={<ImportPage />} />}
           {isManager && <Route path="team" element={<Team />} />}
           <Route path="*" element={<Navigate to="/" replace />} />

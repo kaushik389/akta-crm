@@ -72,10 +72,10 @@ test("fix 1 · two callers never see or change each other's leads", async () => 
   assert.equal(await codeOf(db.as("anon", (q) => q("select * from leads"))), "42501");
   assert.equal(await codeOf(db.rpc("anon", "add_lead", [j({ name: "Bot", phone: "9999999999" })])), "42501");
 
-  // Ops sees a lead once it reaches Proposal, but no money and no calls.
+  // Ops sees a lead once it reaches Proposal, and its proposal (to process it), but no calls.
   await rpc(callerA, "move_stage", [la, "proposal", j({ product: "MF_SIP", amount: 15000 })]);
   assert.equal((await rows(ops, "select id from leads")).length, 1);
-  assert.equal((await rows(ops, "select * from investments")).length, 0);
+  assert.equal((await rows(ops, "select * from investments")).length, 1);
   assert.equal((await rows(ops, "select * from calls")).length, 0);
   await rpc(ops, "set_kyc", [la, "verified", "Moderately high"]);
   assert.equal((await db.sql("select kyc_status from leads where id = $1", [la]))[0].kyc_status, "verified");

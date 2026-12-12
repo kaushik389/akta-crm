@@ -73,7 +73,7 @@ export default function LeadProfile() {
 
         <div className="flex flex-col gap-3.5">
           <NextStep lead={l} canWrite={canWrite} />
-          {me.role !== "ops" && <Money lead={l} canWrite={canWrite} />}
+          <Money lead={l} canWrite={canWrite && me.role !== "ops"} />
         </div>
       </div>
       {moving && <StageMoveDialog lead={l} onClose={() => setMoving(false)} />}
@@ -177,9 +177,11 @@ function Money({ lead: l, canWrite }: { lead: LeadRow; canWrite: boolean }) {
               <Chip tone={i.status === "won" ? "green" : i.status === "lost" ? "red" : "amber"}>{i.status === "won" ? "Invested" : i.status === "lost" ? "Closed" : "Open"}</Chip>
             </div>
             {entries.data?.filter((e) => e.investment_id === i.id).map((e) => (
-              <div key={e.id} className="mt-1.5 flex items-center gap-2 text-[12px]">
-                <span className="num font-semibold">{inr(e.amount)}</span><span className="text-muted">{shortDate(e.done_on)}{e.method ? ` · ${e.method}` : ""}</span>
-                <Chip className="ml-auto" tone={e.status === "approved" ? "green" : e.status === "pending" ? "sky" : "red"}>{e.status === "pending" ? "Waiting approval" : e.status === "approved" ? "Approved" : "Rejected"}</Chip>
+              <div key={e.id} className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px]">
+                <span className="whitespace-nowrap num font-semibold">{inr(e.amount)}</span><span className="mr-auto whitespace-nowrap text-muted">{shortDate(e.done_on)}{e.method ? ` · ${e.method}` : ""}</span>
+                {e.status !== "rejected" && <Chip tone={e.process_status === "done" ? "green" : e.process_status === "problem" ? "red" : "amber"} title={e.process_note || undefined}>
+                  {e.process_status === "done" ? `Processed${e.process_ref ? ` · ${e.process_ref}` : ""}` : e.process_status === "problem" ? `Problem: ${e.process_note}` : "With back office"}</Chip>}
+                <Chip tone={e.status === "approved" ? "green" : e.status === "pending" ? "sky" : "red"}>{e.status === "pending" ? "Waiting approval" : e.status === "approved" ? "Approved" : "Rejected"}</Chip>
               </div>
             ))}
             {canWrite && i.status !== "lost" && <button className="mt-2 text-[12px] font-semibold text-go hover:underline" onClick={() => setRecording(i)}>+ Record money received</button>}

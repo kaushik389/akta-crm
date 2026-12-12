@@ -91,6 +91,9 @@ export async function seedDemo(db) {
   await db.rpc(ids.owner, "decide_entry", [(await db.sql("select id from public.investment_entries where status='pending' order by id desc limit 1"))[0].id, true, ""]);
   await db.rpc(ids.riya, "after_call", [L("Pooja Vyas"), { outcome: "invested", product: "HEALTH", amount: 22600, entry_amount: 22600, entry_method: "UPI", note: "Family floater paid" }]);
   await db.rpc(ids.arjun, "move_stage", [L("Neha Agarwal"), "invested", { product: "MF_LUMPSUM", entry_amount: 500000, entry_method: "NEFT" }]);
+  // The back office has already processed the AIF; the rest wait for it.
+  const [aif] = await db.sql("select e.id from public.investment_entries e join public.investments i on i.id = e.investment_id where i.lead_id = $1", [L("Amit Thakkar")]);
+  await db.rpc(ids.ops, "process_entry", [aif.id, { status: "done", ref: "AIF-APP-20412", note: "Units allotted" }]);
 
   // A day of calling for Riya (today's numbers) and a few for others.
   const callsToday = [

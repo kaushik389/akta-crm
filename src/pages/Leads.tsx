@@ -6,7 +6,7 @@ import { Plus, Search, Upload, Users } from "lucide-react";
 import { toast } from "sonner";
 import { act, api, q, type LeadRow, type Profile } from "@/lib/api";
 import { useAuth, useMe } from "@/lib/auth";
-import { BRANCHES, cfg, OPEN_STAGES, PRODUCTS, STAGES, productBy, stageLabel, type Stage } from "@/lib/config";
+import { BRANCHES, branchLabel, cfg, OPEN_STAGES, PRODUCTS, STAGES, productBy, stageLabel, type Stage } from "@/lib/config";
 import { ago, amountText, shortDate } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
@@ -78,7 +78,7 @@ export default function Leads() {
       </Mini>
       {isManager && BRANCHES.length > 1 && (
         <Mini value={f.branch} onChange={(v) => set("branch", v)}>
-          <option value="">Branch: All</option>{BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
+          <option value="">Branch: All</option>{BRANCHES.map((b) => <option key={b} value={b}>{branchLabel(b)}</option>)}
         </Mini>
       )}
       {me.role !== "caller" && (

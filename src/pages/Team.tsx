@@ -4,7 +4,7 @@ import { Check, Copy, MessageCircle, Plus, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { act, api, type InviteResult, type Me, type Profile, type RosterRow } from "@/lib/api";
 import { useMe } from "@/lib/auth";
-import { BRANCHES, PRODUCTS, ROLE_LABEL, productTag, type Role } from "@/lib/config";
+import { BRANCHES, branchLabel, PRODUCTS, ROLE_LABEL, productTag, type Role } from "@/lib/config";
 import { dateOf, timeOf, todayISO } from "@/lib/format";
 import { Page } from "@/components/shell";
 import { Avatar, Button, Card, Chip, Dialog, ErrorBox, Field, Input, Label, Loading, Select, Tag } from "@/components/ui";
@@ -55,7 +55,7 @@ export default function Team() {
                       <div className="flex flex-wrap items-center gap-1.5"><b>{p.full_name}</b>{self && <Chip tone="navy">You</Chip>}
                         {!p.is_active && <Chip tone="sky">No access · waiting</Chip>}
                         {p.product_scope.length > 0 && <Chip tone="blue">Sees all {p.product_scope.map(productTag).join(", ")} leads</Chip>}</div>
-                      <div className="text-[12px] text-muted">{[title, p.branch].filter(Boolean).join(" · ") || "—"}</div>
+                      <div className="text-[12px] text-muted">{[title, p.branch && branchLabel(p.branch)].filter(Boolean).join(" · ") || "—"}</div>
                       <div className="text-[11.5px] text-muted">{p.email || "—"} · joined {dateOf(p.created_at)}</div>
                     </div>
                     <div>{p.is_active ? (a ? <Chip tone="green">In {timeOf(a.check_in_at)}{a.place ? ` · ${a.place}` : ""}</Chip> : <Chip tone="grey">Not checked in</Chip>) : null}</div>
@@ -87,7 +87,7 @@ export default function Team() {
                     <Avatar initials={r.full_name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()} className="opacity-50" />
                     <div className="min-w-[200px] flex-1">
                       <b>{r.full_name}</b>
-                      <div className="text-[12px] text-muted">{[r.title, r.branch].filter(Boolean).join(" · ") || "—"}</div>
+                      <div className="text-[12px] text-muted">{[r.title, r.branch && branchLabel(r.branch)].filter(Boolean).join(" · ") || "—"}</div>
                       <div className="text-[11.5px] text-muted">{r.email || "No email yet"}</div>
                     </div>
                     {r.role ? <Chip tone="navy">{ROLE_LABEL[r.role]}</Chip> : <Chip tone="amber">Role not set</Chip>}
@@ -164,7 +164,7 @@ function MemberDialog({ me, roster, profile, onClose, onAdded, onSaved }: {
           </Select></Field>}
         <Field label="Branch" className={profile ? "col-span-2" : ""}>
           <Select value={branch} onChange={(e) => setBranch(e.target.value)}>
-            {BRANCHES.map((b) => <option key={b}>{b}</option>)}
+            {BRANCHES.map((b) => <option key={b} value={b}>{branchLabel(b)}</option>)}
           </Select></Field>
         <Field label="Designation" className="col-span-2"><Input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder="e.g. Relationship Executive" /></Field>
         <Field label="Also sees everyone's leads for (read only)" className="col-span-2" hint="Leave empty for most people. The loans head has LOAN.">

@@ -60,12 +60,14 @@ export interface StuckRow { lead_id: number; name: string; stage: Stage; working
 export interface InvestmentRow {
   id: number; lead_id: number; lead_name: string; owner_id: string | null; product_code: string; product_name: string; kind: ProductKind; provider: string;
   amount: number; list_amount: number; custom_amount: boolean; status: "open" | "won" | "lost"; created_at: string;
-  approved_total: number; pending_total: number; pending_count: number; last_done_on: string | null;
+  approved_total: number; pending_total: number; pending_count: number; last_done_on: string | null; owner_branch: string;
 }
 export interface EntryRow {
   id: number; investment_id: number; lead_id: number; lead_name: string; product_code: string; product_name: string; kind: ProductKind; provider: string;
   amount: number; done_on: string; method: string; note: string; status: "pending" | "approved" | "rejected"; reason: string;
   created_at: string; recorded_by: string | null; recorded_by_name: string | null; decided_by: string | null; decided_at: string | null;
+  process_status: "to_do" | "done" | "problem"; process_ref: string; process_note: string;
+  processed_by: string | null; processed_by_name: string | null; processed_at: string | null; owner_branch: string;
 }
 export interface MoneySummary {
   month: string; sip_per_month: number; sip_count: number; lumpsum: number; premium: number; loans: number;
@@ -85,7 +87,7 @@ export const api = {
   queue: (team: boolean) => rpc<QueueRow[]>("today_queue", { p_team: team }),
   stats: (team: boolean) => rpc<TodayStats>("today_stats", { p_team: team }),
   stuck: (team: boolean) => rpc<StuckRow[]>("stuck_leads", { p_team: team }),
-  money: (month?: string) => rpc<MoneySummary>("money_summary", { p_month: month ?? null }),
+  money: (month?: string, branch?: string) => rpc<MoneySummary>("money_summary", { p_month: month ?? null, p_branch: branch || null }),
 
   lead: (id: number) => q<LeadRow>(supabase.from("leads_list").select(LEAD_COLS).eq("id", id).single()),
   team: () => q<Profile[]>(supabase.from("profiles").select("*").order("created_at")),
@@ -100,6 +102,9 @@ export const api = {
     if (status) b = b.eq("status", status);
     return q<EntryRow[]>(b);
   },
+  /** Back office: entries sales entered that are not done yet (rejected ones are closed). */
+  toProcess: () => q<EntryRow[]>(supabase.from("entries_list").select("*").neq("status", "rejected").in("process_status", ["to_do", "problem"])
+    .order("created_at", { ascending: true }).limit(300)),
   investments: () => q<InvestmentRow[]>(supabase.from("investments_list").select("*").order("created_at", { ascending: false }).limit(500)),
   alerts: () => q<AlertRow[]>(supabase.from("lead_alerts").select("id,lead_id,source,repeat,at,seen_at,leads(name)").order("at", { ascending: false }).limit(20)),
   myAttendance: (uid: string, day: string) => q<Attendance | null>(supabase.from("attendance").select("*").eq("user_id", uid).eq("day", day).maybeSingle()),
@@ -116,6 +121,7 @@ export const act = {
   reassign: (lead: number, owner: string) => rpc("reassign_lead", { p_lead: lead, p_owner: owner }),
   setKyc: (lead: number, status: string, risk?: string) => rpc("set_kyc", { p_lead: lead, p_status: status, p_risk: risk ?? null }),
   recordEntry: (inv: number, p: Record<string, unknown>) => rpc<{ status: string }>("record_entry", { p_investment: inv, p }),
+  processEntry: (entry: number, p: { status: "to_do" | "done" | "problem"; ref?: string; note?: string }) => rpc("process_entry", { p_entry: entry, p }),
   decideEntry: (entry: number, approve: boolean, reason = "") => rpc("decide_entry", { p_entry: entry, p_approve: approve, p_reason: reason }),
   importPreview: (rows: unknown[]) => rpc<{ rows: number; new: number; merged: number; skipped: number }>("import_preview", { p_rows: rows }),
   importCommit: (rows: unknown[], file: string, source: string, batch: string, owner: string | null) =>

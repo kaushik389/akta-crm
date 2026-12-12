@@ -17,6 +17,7 @@ Stack: Supabase (Postgres, Auth, Storage, Edge Functions; Mumbai region) + React
 | `supabase/migrations/…05_team_and_edits.sql` | First sign-in becomes owner, later ones wait for approval; Team changes; edit lead; notes; alerts. |
 | `supabase/migrations/…06_products_and_loans.sql` | Loans as their own total (not counted as investment) and the company on each proposal (Bajaj Life, Care Health, HDFC ERGO...). |
 | `supabase/migrations/…07_team_list.sql` | Designation and branch on every person, the team list, Add (with `functions/invite`), the read-only product view (the loans head sees all loan leads), and the branch filter. |
+| `supabase/migrations/…08_back_office.sql` | Back office processes what sales entered: each entry is To do → Processed (with a reference number) or Problem (with a reason). Ops sees amounts but cannot enter money. Branch filter on Investments. |
 | `src/` | The web app: Today, Leads (table and board), lead profile, After the call, Investments, Import, Team, check-in, public `/enquiry`. |
 | `dev/` | A local copy with demo data, for trying the screens (never your real database). |
 | `tests/` | Tests on a throwaway Postgres. |
@@ -57,7 +58,7 @@ Open http://localhost:5173 and sign in as `owner@akta.test`, `riya@akta.test` (c
 | owner | Everything. Approves investments recorded by others. |
 | admin | Everything. Owns new enquiry-form leads. Cannot approve (change `sales.approverRoles`). |
 | caller | Only their own leads, calls and numbers. |
-| ops | Leads at Proposal or Invested, for KYC and paperwork. No money, no calls. |
+| ops | Leads at Proposal or Invested, for KYC and paperwork, and the money sales entered on them, to process. Cannot enter money; no calls. |
 
 ## Run the tests
 

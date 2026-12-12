@@ -97,6 +97,7 @@
   },
   "team": {
     "branches": ["Head office", "Surat", "Bardoli", "Silvassa", "Valsad", "Pardi"],
+    "headOfficeCity": "Valsad",
     "checkInPlaces": ["Client visit", "Seminar / event", "Work from home"]
   }
 }
