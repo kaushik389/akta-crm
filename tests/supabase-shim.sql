@@ -7,7 +7,7 @@ do $$ begin
 end $$;
 
 create schema if not exists auth;
-create table if not exists auth.users (id uuid primary key, email text);
+create table if not exists auth.users (id uuid primary key, email text, raw_user_meta_data jsonb not null default '{}'::jsonb);
 
 -- Same reading of the signed-in user as Supabase's auth.uid().
 create or replace function auth.uid() returns uuid language sql stable as $$

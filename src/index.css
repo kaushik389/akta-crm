@@ -1,0 +1,49 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+
+/* Akta Wealth logo colours: indigo #1F135A, leaf green #60B74F, sky blue #00B4E2, sage #64975E.
+   Indigo = trust (menu, main buttons) · green = growth and money in (call, invested) · sky = AI and highlights. */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-navy: #1F135A;
+  --color-navy-2: #2C2073;
+  --color-navy-3: #43378F;
+  --color-navy-ink: #A9A3CF;
+  --color-go: #2E8B3E;
+  --color-go-dark: #24732F;
+  --color-go-pale: #EAF6E6;
+  --color-leaf: #60B74F;
+  --color-sage: #64975E;
+  --color-sky: #00B4E2;
+  --color-sky-pale: #E6F7FC;
+  --color-sky-line: #B5E6F5;
+  --color-sky-ink: #0A6E8F;
+  --color-page: #F6F6FA;
+  --color-line: #E6E4EE;
+  --color-ink: #1A1633;
+  --color-muted: #6E6A85;
+  --color-bad: #D14343;
+  --color-bad-pale: #FDECEC;
+  --color-due: #C77D02;
+  --color-due-pale: #FFF4DE;
+  --color-info: #0A7FA8;
+  --color-info-pale: #E6F7FC;
+  --color-grey-pale: #EEF0F3;
+  --color-hot: #C2410C;
+  --color-hot-pale: #FFE9E0;
+  --color-col: #EDEFF3;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-page text-ink font-sans antialiased; font-size: 13.5px; }
+  button, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 2px; }
+  input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+@utility label-caps { font-size: 10.5px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--color-muted); font-weight: 600; }
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }

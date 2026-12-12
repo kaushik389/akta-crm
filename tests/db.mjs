@@ -35,7 +35,9 @@ class TestDb {
     const id = randomUUID();
     await this.pool.query("insert into auth.users (id, email) values ($1, $2)", [id, `${id}@test.invalid`]);
     await this.pool.query(
-      "insert into public.profiles (id, full_name, initials, role, sells, is_active) values ($1, $2, $3, $4, $5, $6)",
+      "insert into public.profiles (id, full_name, initials, role, sells, is_active) values ($1, $2, $3, $4, $5, $6) " +
+      "on conflict (id) do update set full_name = excluded.full_name, initials = excluded.initials, role = excluded.role, " +
+      "sells = excluded.sells, is_active = excluded.is_active",
       [id, fullName, fullName.split(" ").map((w) => w[0]).join("").slice(0, 2), role, opts.sells ?? true, opts.active ?? true]);
     return id;
   }
