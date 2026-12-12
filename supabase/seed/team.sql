@@ -5,7 +5,7 @@ insert into public.team_roster (full_name, title, branch, role, product_scope, n
   ('Gautam Desai', 'Owner', 'Head office', 'owner'::public.app_role, '{}'::text[], true),
   ('Rakshit Joshi', 'Retail Sales Head', 'Head office', 'admin'::public.app_role, '{}'::text[], true),
   ('Shachi Shah', 'Operations & Admin Head / Relationship Executive', 'Surat', 'admin'::public.app_role, '{}'::text[], true),
-  ('Prashantbhai', 'Department Head, Loans', 'Head office', 'caller'::public.app_role, '{LOAN}'::text[], true),
+  ('Prashant Naik', 'Department Head, Loans', 'Head office', 'caller'::public.app_role, '{LOAN}'::text[], true),
   ('Nikhil Desai', 'Relationship Executive', 'Head office', 'caller'::public.app_role, '{}'::text[], true),
   ('Dev Desai', 'Relationship Executive', 'Head office', 'caller'::public.app_role, '{}'::text[], true),
   ('Yaxesh Tavde', 'Relationship Executive', 'Head office', 'caller'::public.app_role, '{}'::text[], true),
@@ -21,8 +21,6 @@ insert into public.team_roster (full_name, title, branch, role, product_scope, n
   ('Drashti Kamli', 'Back Office Executive', 'Head office', 'ops'::public.app_role, '{}'::text[], true),
   ('Roshani Tailor', 'Back Office Executive', 'Head office', 'ops'::public.app_role, '{}'::text[], true),
   ('Nupur Shastri', 'Front Desk Executive', 'Head office', 'caller'::public.app_role, '{}'::text[], true),
-  ('Shreyal Shah', '', 'Head office', null, '{}'::text[], true),
-  ('Kashmira Shah', '', 'Head office', null, '{}'::text[], true),
   ('Sunil Mahyavnshi', 'Office Boy', 'Head office', null, '{}'::text[], false),
   ('Naresh Patel', 'Office Boy', 'Head office', null, '{}'::text[], false),
   ('Krunal Patel', 'Office Boy', 'Head office', null, '{}'::text[], false)

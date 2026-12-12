@@ -5,7 +5,7 @@
     { "name": "Gautam Desai",         "title": "Owner",                                       "branch": "Head office", "role": "owner"  },
     { "name": "Rakshit Joshi",        "title": "Retail Sales Head",                           "branch": "Head office", "role": "admin"  },
     { "name": "Shachi Shah",          "title": "Operations & Admin Head / Relationship Executive", "branch": "Surat", "role": "admin"  },
-    { "name": "Prashantbhai",         "title": "Department Head, Loans",                      "branch": "Head office", "role": "caller", "scope": ["LOAN"] },
+    { "name": "Prashant Naik",        "title": "Department Head, Loans",                      "branch": "Head office", "role": "caller", "scope": ["LOAN"] },
     { "name": "Nikhil Desai",         "title": "Relationship Executive",                      "branch": "Head office", "role": "caller" },
     { "name": "Dev Desai",            "title": "Relationship Executive",                      "branch": "Head office", "role": "caller" },
     { "name": "Yaxesh Tavde",         "title": "Relationship Executive",                      "branch": "Head office", "role": "caller" },
@@ -21,8 +21,6 @@
     { "name": "Drashti Kamli",        "title": "Back Office Executive",                       "branch": "Head office", "role": "ops"    },
     { "name": "Roshani Tailor",       "title": "Back Office Executive",                       "branch": "Head office", "role": "ops"    },
     { "name": "Nupur Shastri",        "title": "Front Desk Executive",                        "branch": "Head office", "role": "caller" },
-    { "name": "Shreyal Shah",         "title": "",                                            "branch": "Head office", "role": null     },
-    { "name": "Kashmira Shah",        "title": "",                                            "branch": "Head office", "role": null     },
     { "name": "Sunil Mahyavnshi",     "title": "Office Boy",                                  "branch": "Head office", "role": null, "login": false },
     { "name": "Naresh Patel",         "title": "Office Boy",                                  "branch": "Head office", "role": null, "login": false },
     { "name": "Krunal Patel",         "title": "Office Boy",                                  "branch": "Head office", "role": null, "login": false }

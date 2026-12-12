@@ -52,11 +52,11 @@ after(async () => { await db?.end(); });
 
 test("the team list is loaded and only managers can read it", async () => {
   const all = await db.sql("select count(*)::int n, count(*) filter (where not needs_login)::int nologin from team_roster");
-  assert.ok(all[0].n >= 25); assert.equal(all[0].nologin, 3, "the three office boys have no CRM login");
+  assert.ok(all[0].n >= 23); assert.equal(all[0].nologin, 3, "the three office boys have no CRM login");
   assert.equal((await db.as(admin, (q) => q("select * from team_roster"))).length, all[0].n);
   assert.equal((await db.as(caller, (q) => q("select * from team_roster"))).length, 0);
   assert.equal(await codeOf(db.as("anon", (q) => q("select * from team_roster"))), "42501");
-  const p = await db.sql("select role, branch, product_scope from team_roster where full_name = 'Prashantbhai'");
+  const p = await db.sql("select role, branch, product_scope from team_roster where full_name = 'Prashant Naik'");
   assert.deepEqual(p[0], { role: "caller", branch: "Head office", product_scope: ["LOAN"] });
 });
 
@@ -82,9 +82,8 @@ test("who may add whom", async () => {
   assert.equal((await invite(admin, { roster_id: await rosterId("Rakshit Joshi"), email: "rakshit@test.invalid" })).status, 403,
                "only the owner adds an admin");
   assert.equal((await invite(admin, { roster_id: await rosterId("Dev Desai"), email: "dev@test.invalid" })).status, 200);
-  assert.equal((await invite(owner, { roster_id: await rosterId("Shreyal Shah"), email: "shreyal@test.invalid" })).status, 400,
-               "no role on the list: pick one");
-  assert.equal((await invite(owner, { roster_id: await rosterId("Shreyal Shah"), email: "shreyal@test.invalid", role: "ops" })).status, 200);
+  assert.equal((await invite(owner, { full_name: "No Role Yet", email: "norole@test.invalid" })).status, 400, "no role: pick one");
+  assert.equal((await invite(owner, { full_name: "No Role Yet", email: "norole@test.invalid", role: "ops" })).status, 200);
   assert.equal(await codeOf(db.rpc(owner, "finish_invite", [1, owner])), "42501", "the browser cannot finish an invite");
   // Not on the list: added by name.
   const r = await invite(owner, { full_name: "New Joiner", role: "caller", branch: "Valsad", title: "Relationship Executive", email: "nj@test.invalid" });
@@ -112,7 +111,7 @@ test("signing up yourself with a listed email gives no access; an existing sign-
 });
 
 test("the loans head sees every loan lead, read only, and nothing else", async () => {
-  const r = await invite(owner, { roster_id: await rosterId("Prashantbhai"), email: "prashant@test.invalid" });
+  const r = await invite(owner, { roster_id: await rosterId("Prashant Naik"), email: "prashant@test.invalid" });
   const pr = (await db.sql("select id from profiles where email = 'prashant@test.invalid'"))[0].id;
   assert.equal(r.status, 200);
 
