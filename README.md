@@ -26,7 +26,7 @@ Stack: Supabase (Postgres, Auth, Storage, Edge Functions; Mumbai region) + React
 The team list is in `config/team.json` (names, designations, branches, roles). It reaches the database through `npm run settings` → `supabase/seed/team.sql`, and only the owner and admins can read it. It is not in the browser bundle.
 
 1. **The owner, once:** Supabase → Authentication → Users → **Add user → Create new user**, with your email and a password, and tick *Auto confirm*. The first person ever to sign in becomes owner. Then in **Team**, press **Add** on your own row and type the same email: this fills in your designation and branch.
-2. **Everyone else:** in **Team**, press **Add** next to their name and type their email. The CRM creates their sign-in and shows a temporary password once, with **Copy** and **Send on WhatsApp** buttons. The first time they sign in, they must set their own password.
+2. **Everyone else:** in **Team**, press **Add** next to their name; their email is already filled in from the team list. The CRM creates their sign-in and shows a temporary password once, with **Copy** and **Send on WhatsApp** buttons. The first time they sign in, they must set their own password.
 3. Someone not on the list: **Add someone** (top right).
 
 No email is sent. Supabase's built-in mailer only reaches the project's own team members, so invite emails would not arrive.

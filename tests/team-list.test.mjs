@@ -56,8 +56,14 @@ test("the team list is loaded and only managers can read it", async () => {
   assert.equal((await db.as(admin, (q) => q("select * from team_roster"))).length, all[0].n);
   assert.equal((await db.as(caller, (q) => q("select * from team_roster"))).length, 0);
   assert.equal(await codeOf(db.as("anon", (q) => q("select * from team_roster"))), "42501");
-  const p = await db.sql("select role, branch, product_scope from team_roster where full_name = 'Prashant Naik'");
-  assert.deepEqual(p[0], { role: "caller", branch: "Head office", product_scope: ["LOAN"] });
+  const p = await db.sql("select role, branch, product_scope, email from team_roster where full_name = 'Prashant Naik'");
+  assert.deepEqual(p[0], { role: "caller", branch: "Head office", product_scope: ["LOAN"], email: "prashant@aktawealth.com" });
+  const e = await db.sql("select count(*)::int n, count(*) filter (where email like '%@aktawealth.com')::int akta from team_roster where needs_login");
+  assert.deepEqual(e[0], { n: 20, akta: 20 }, "everyone with a login has a first-name email");
+  // Add with the email already on the list (what the Add button sends).
+  const y = await invite(owner, { roster_id: await rosterId("Yaxesh Tavde"), email: "yaxesh@aktawealth.com" });
+  assert.equal(y.status, 200);
+  assert.equal((await db.sql("select email from profiles where id = (select profile_id from team_roster where full_name = 'Yaxesh Tavde')"))[0].email, "yaxesh@aktawealth.com");
 });
 
 test("adding from the list: email only; the new person is on with role, branch and designation", async () => {

@@ -88,6 +88,7 @@ export default function Team() {
                     <div className="min-w-[200px] flex-1">
                       <b>{r.full_name}</b>
                       <div className="text-[12px] text-muted">{[r.title, r.branch].filter(Boolean).join(" · ") || "—"}</div>
+                      <div className="text-[11.5px] text-muted">{r.email || "No email yet"}</div>
                     </div>
                     {r.role ? <Chip tone="navy">{ROLE_LABEL[r.role]}</Chip> : <Chip tone="amber">Role not set</Chip>}
                     {r.product_scope.length > 0 && <Chip tone="blue">Sees all {r.product_scope.map(productTag).join(", ")} leads</Chip>}
@@ -126,7 +127,7 @@ function MemberDialog({ me, roster, profile, onClose, onAdded, onSaved }: {
 }) {
   const src = profile ?? roster;
   const [name, setName] = useState(src?.full_name ?? "");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(roster?.email ?? "");
   const [role, setRole] = useState<Role | "">(src?.role ?? "");
   const [branch, setBranch] = useState(src?.branch ?? BRANCHES[0] ?? "");
   const [title, setTitle] = useState(src?.title ?? "");
@@ -155,7 +156,7 @@ function MemberDialog({ me, roster, profile, onClose, onAdded, onSaved }: {
       <div className="grid grid-cols-2 gap-3">
         {(!fromList || profile) && <Field label="Name" className="col-span-2"><Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} /></Field>}
         {!profile && <Field label="Email (they sign in with this)" className="col-span-2">
-          <Input type="email" autoFocus inputMode="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} placeholder="name@example.com" /></Field>}
+          <Input type="email" autoFocus={!roster?.email} inputMode="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} placeholder="name@example.com" /></Field>}
         {!profile && <Field label="Role">
           <Select value={role} onChange={(e) => setRole(e.target.value as Role)}>
             <option value="">Pick…</option>
