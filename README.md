@@ -16,15 +16,22 @@ Stack: Supabase (Postgres, Auth, Storage, Edge Functions; Mumbai region) + React
 | `supabase/migrations/…04_hardening.sql` | New functions and tables start closed to the browser. |
 | `supabase/migrations/…05_team_and_edits.sql` | First sign-in becomes owner, later ones wait for approval; Team changes; edit lead; notes; alerts. |
 | `supabase/migrations/…06_products_and_loans.sql` | Loans as their own total (not counted as investment) and the company on each proposal (Bajaj Life, Care Health, HDFC ERGO...). |
+| `supabase/migrations/…07_team_list.sql` | Designation and branch on every person, the team list, Add (with `functions/invite`), the read-only product view (the loans head sees all loan leads), and the branch filter. |
 | `src/` | The web app: Today, Leads (table and board), lead profile, After the call, Investments, Import, Team, check-in, public `/enquiry`. |
 | `dev/` | A local copy with demo data, for trying the screens (never your real database). |
 | `tests/` | Tests on a throwaway Postgres. |
 
 ## Adding staff
 
-1. Supabase → Authentication → Users → **Invite user**, enter their email.
-2. They open the email and sign in. The **first person ever** to sign in becomes owner; everyone after shows in **Team** as *Waiting*.
-3. In Team, pick their role and press **Switch on**. Until then they see nothing.
+The team list is in `config/team.json` (names, designations, branches, roles). It reaches the database through `npm run settings` → `supabase/seed/team.sql`, and only the owner and admins can read it. It is not in the browser bundle.
+
+1. **The owner, once:** Supabase → Authentication → Users → **Add user → Create new user**, with your email and a password, and tick *Auto confirm*. The first person ever to sign in becomes owner. Then in **Team**, press **Add** on your own row and type the same email: this fills in your designation and branch.
+2. **Everyone else:** in **Team**, press **Add** next to their name and type their email. The CRM creates their sign-in and shows a temporary password once, with **Copy** and **Send on WhatsApp** buttons. The first time they sign in, they must set their own password.
+3. Someone not on the list: **Add someone** (top right).
+
+No email is sent. Supabase's built-in mailer only reaches the project's own team members, so invite emails would not arrive.
+
+Someone who signs up on their own, even with a listed email, stays switched off. Only **Add** switches a person on.
 
 ## Try the screens locally (demo data)
 
@@ -77,5 +84,6 @@ That regenerates `supabase/seed/settings.sql`; apply it to the database.
 ## Deploying the edge functions (later)
 
 - Deploy `dial` and `enquiry` with `--no-verify-jwt` (the token / public form are their own checks).
+- Deploy `invite` **with** JWT verification, and set `INVITE_ALLOW_ORIGIN` to the app's address.
 - Set `TRUST_PROXY=1` on `enquiry`: on Supabase the socket address is the platform gateway, and the visitor's address is in `x-forwarded-for`.
 - Keys go in Supabase secrets or `.env`, never in code or chat. See `.env.example`.

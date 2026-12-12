@@ -46,20 +46,9 @@
     "stuckAfterWorkingDays": 2,
     "notNowDefaultDays": 7,
     "ownerSells": true,
-    "approverRoles": [
-      "owner"
-    ],
+    "approverRoles": ["owner"],
     "inboundOwnerRole": "admin",
-    "quickTags": [
-      "Spouse decides",
-      "Compared to FD",
-      "Child goal",
-      "Tax saving",
-      "Retirement",
-      "Wants guaranteed returns",
-      "Busy, call later",
-      "Price concern"
-    ]
+    "quickTags": ["Spouse decides", "Compared to FD", "Child goal", "Tax saving", "Retirement", "Wants guaranteed returns", "Busy, call later", "Price concern"]
   },
   "enquiry": {
     "sources": {
@@ -105,5 +94,9 @@
       "perVisitorPerHour": 5,
       "totalPerDay": 300
     }
+  },
+  "team": {
+    "branches": ["Head office", "Surat", "Bardoli", "Silvassa", "Valsad", "Pardi"],
+    "checkInPlaces": ["Client visit", "Seminar / event", "Work from home"]
   }
 }

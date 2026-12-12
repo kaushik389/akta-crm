@@ -9,6 +9,7 @@ import { Shell } from "./components/shell";
 import { Loading } from "./components/ui";
 import Login from "./pages/Login";
 import Pending from "./pages/Pending";
+import SetPassword from "./pages/SetPassword";
 
 const Today = lazy(() => import("./pages/Today"));
 const Leads = lazy(() => import("./pages/Leads"));
@@ -25,6 +26,7 @@ function SignedIn() {
   if (!ready) return <div className="grid min-h-dvh place-items-center"><Loading /></div>;
   if (!session) return <Login />;
   if (!me || !me.is_active) return <Pending />;
+  if (me.must_change_password) return <SetPassword />;
   const home = me.role === "ops" ? <Navigate to="/leads" replace /> : <Today />;
   return (
     <Suspense fallback={<Loading />}>

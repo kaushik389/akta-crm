@@ -6,7 +6,7 @@ import { Plus, Search, Upload, Users } from "lucide-react";
 import { toast } from "sonner";
 import { act, api, q, type LeadRow, type Profile } from "@/lib/api";
 import { useAuth, useMe } from "@/lib/auth";
-import { cfg, OPEN_STAGES, PRODUCTS, STAGES, productBy, stageLabel, type Stage } from "@/lib/config";
+import { BRANCHES, cfg, OPEN_STAGES, PRODUCTS, STAGES, productBy, stageLabel, type Stage } from "@/lib/config";
 import { ago, amountText, shortDate } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,7 @@ import { needsAnswers, StageMoveDialog } from "@/components/stage-move";
 
 const LIMIT = 500;
 
-function useLeads(f: { q: string; stage: string; product: string; heat: string; owner: string; source: string }) {
+function useLeads(f: { q: string; stage: string; product: string; heat: string; owner: string; source: string; branch: string }) {
   return useQuery({
     queryKey: ["leads", f],
     queryFn: async () => {
@@ -29,6 +29,7 @@ function useLeads(f: { q: string; stage: string; product: string; heat: string; 
       if (f.heat) b = b.eq("heat", f.heat);
       if (f.owner === "none") b = b.is("owner_id", null); else if (f.owner) b = b.eq("owner_id", f.owner);
       if (f.source) b = b.eq("source", f.source);
+      if (f.branch) b = b.eq("owner_branch", f.branch);
       const s = f.q.trim().replace(/[%,()*\\]/g, " ").trim();
       if (/^\d{4}$/.test(s)) b = b.eq("phone_last4", s);
       else if (s) b = b.or(`name.ilike.%${s}%,city.ilike.%${s}%,occupation.ilike.%${s}%`);
@@ -47,7 +48,7 @@ export default function Leads() {
   const view = (sp.get("view") as "table" | "board") ?? "table";
   const set = (k: string, v: string) => { const n = new URLSearchParams(sp); if (v) n.set(k, v); else n.delete(k); setSp(n, { replace: true }); };
   const f = { q: sp.get("q") ?? "", stage: sp.get("stage") ?? (view === "board" ? "all" : "open"), product: sp.get("product") ?? "",
-              heat: sp.get("heat") ?? "", owner: sp.get("owner") ?? "", source: sp.get("source") ?? "" };
+              heat: sp.get("heat") ?? "", owner: sp.get("owner") ?? "", source: sp.get("source") ?? "", branch: sp.get("branch") ?? "" };
   const leads = useLeads(view === "board" ? { ...f, stage: "all" } : f);
   const team = useQuery({ queryKey: ["team"], queryFn: api.team, enabled: me.role !== "caller" });
   const sources = useQuery({ queryKey: ["sources"], queryFn: async () =>
@@ -75,6 +76,11 @@ export default function Leads() {
       <Mini value={f.heat} onChange={(v) => set("heat", v)}>
         <option value="">Heat: All</option><option value="hot">Hot</option><option value="warm">Warm</option><option value="cold">Cold</option>
       </Mini>
+      {isManager && BRANCHES.length > 1 && (
+        <Mini value={f.branch} onChange={(v) => set("branch", v)}>
+          <option value="">Branch: All</option>{BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
+        </Mini>
+      )}
       {me.role !== "caller" && (
         <Mini value={f.owner} onChange={(v) => set("owner", v)}>
           <option value="">Owner: Everyone</option><option value="none">No owner</option>

@@ -29,17 +29,24 @@ export async function q<T>(p: PromiseLike<{ data: unknown; error: { message: str
 // ---------------------------------------------------------------- types
 export interface Me {
   id: string; full_name: string; initials: string; email: string; role: Role; is_active: boolean; sells: boolean; can_approve: boolean;
+  title: string; branch: string; product_scope: string[]; must_change_password: boolean;
 }
 export interface Profile {
   id: string; full_name: string; initials: string; email: string; role: Role; is_active: boolean; sells: boolean; created_at: string;
+  title: string; branch: string; product_scope: string[];
 }
+export interface RosterRow {
+  id: number; full_name: string; title: string; branch: string; role: Role | null; product_scope: string[]; needs_login: boolean;
+  email: string | null; profile_id: string | null; added_at: string | null;
+}
+export interface InviteResult { linked: boolean; full_name: string; email: string; temp_password?: string }
 export interface LeadRow {
   id: number; name: string; city: string; occupation: string; stage: Stage; source: string; owner_id: string | null;
   owner_name: string | null; owner_initials: string | null; heat: "hot" | "warm" | "cold" | null; products_interest: string[];
   next_step: string; next_step_at: string | null; last_contact_at: string | null; last_contact_how: string;
   ai_read: string; summary: string; kyc_status: "unknown" | "pending" | "verified"; risk_profile: string; phone_last4: string;
   batch: string; referred_by: number | null; stage_changed_at: string; created_at: string; overdue: boolean;
-  open_investment_id: number | null; open_product: string | null; open_amount: number | null;
+  open_investment_id: number | null; open_product: string | null; open_amount: number | null; owner_branch: string;
 }
 export interface QueueRow {
   lead_id: number; name: string; city: string; stage: Stage; heat: LeadRow["heat"]; products: string[];
@@ -82,6 +89,7 @@ export const api = {
 
   lead: (id: number) => q<LeadRow>(supabase.from("leads_list").select(LEAD_COLS).eq("id", id).single()),
   team: () => q<Profile[]>(supabase.from("profiles").select("*").order("created_at")),
+  roster: () => q<RosterRow[]>(supabase.from("team_roster").select("id, full_name, title, branch, role, product_scope, needs_login, email, profile_id, added_at").order("id")),
   notes: (lead: number) => q<NoteRow[]>(supabase.from("lead_notes").select("*").eq("lead_id", lead).order("created_at", { ascending: false })),
   calls: (lead: number) => q<CallRow[]>(supabase.from("calls").select("id,lead_id,user_id,at,seconds,connected,direction,outcome,status,summary,score").eq("lead_id", lead).order("at", { ascending: false })),
   history: (lead: number) => q<HistoryRow[]>(supabase.from("stage_history").select("*").eq("lead_id", lead).order("at", { ascending: false })),
@@ -116,6 +124,18 @@ export const act = {
   checkOut: () => rpc("check_out"),
   setMember: (user: string, p: Record<string, unknown>) => rpc("set_member", { p_user: user, p }),
   alertsSeen: () => rpc("alerts_seen"),
+  passwordChanged: () => rpc("password_changed"),
+  /** Team → Add: the invite edge function makes the sign-in and returns a one-time temporary password. */
+  invite: async (body: Record<string, unknown>): Promise<InviteResult> => {
+    const { data, error } = await supabase.functions.invoke("invite", { body });
+    if (error) {
+      let msg = "Could not add this person. Try again.";
+      try { const b = await (error as { context?: Response }).context?.json(); if (b?.error) msg = b.error; } catch { /* keep the default */ }
+      if (/Failed to fetch|NetworkError/i.test(error.message)) msg = "No internet connection. Please try again.";
+      throw new ApiError(msg);
+    }
+    return data as InviteResult;
+  },
 
   /** Call / WhatsApp: the browser gets a one-time token, never the number. The server redirects. */
   dial: async (lead: number, kind: "tel" | "wa") => {

@@ -14,7 +14,9 @@ export const cfg = raw as unknown as {
   sales: { dailyCallTarget: number; stuckAfterWorkingDays: number; notNowDefaultDays: number; approverRoles: string[]; quickTags: string[];
            monthlyGoal: { newSipPerMonth: number; lumpsum: number; premium: number; loans: number } };
   enquiry: { sources: Record<string, string>; whoAreYou: Option[]; incomeBands: Option[]; helpOptions: Option[] };
+  team: { branches: string[]; checkInPlaces: string[] };
 };
+export const BRANCHES = cfg.team.branches;
 
 export const PRODUCTS = cfg.products;
 export const productBy = (code?: string | null) => PRODUCTS.find((p) => p.code === code);

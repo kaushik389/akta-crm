@@ -6,11 +6,11 @@
 // What it serves on http://localhost:54321 (same paths as Supabase):
 //   /rest/v1/*         → PostgREST (the real thing, run locally)
 //   /auth/v1/*         → a tiny password sign-in that issues the same kind of JWT Supabase does
-//   /functions/v1/dial, /functions/v1/enquiry → the real edge-function code from supabase/functions/_shared
+//   /functions/v1/dial, /enquiry, /invite → the real edge-function code from supabase/functions/_shared
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { createHmac, randomUUID } from "node:crypto";
-import { writeFileSync, existsSync } from "node:fs";
+import { writeFileSync, existsSync, readFileSync } from "node:fs";
 import { Readable } from "node:stream";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,6 +19,7 @@ import { freshDb } from "../tests/db.mjs";
 import { seedDemo, PEOPLE, DEMO_PASSWORD } from "./seed.mjs";
 import { handleDial } from "../supabase/functions/_shared/dial-core.ts";
 import { handleEnquiry } from "../supabase/functions/_shared/enquiry-core.ts";
+import { handleInvite } from "../supabase/functions/_shared/invite-core.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 54321, PGRST_PORT = 54322;
@@ -47,6 +48,11 @@ console.log("Building the throwaway database", DB_NAME, "…");
 const db = await freshDb(DB_NAME);
 const { ids } = await seedDemo(db);
 const users = Object.fromEntries(PEOPLE.map((p) => [p.email, { id: ids[p.key], email: p.email, name: p.name }]));
+// The real team list (names, designations, branches only: no emails, no sign-ins) so Team → Add can be tried.
+await db.sql(readFileSync(join(root, "supabase/seed/team.sql"), "utf8"));
+for (const [key, branch, title] of [["owner", "Head office", "Owner"], ["admin", "Head office", "Retail Sales Head"],
+  ["riya", "Surat", "Relationship Executive"], ["arjun", "Bardoli", "Associate partner"], ["ops", "Head office", "Back Office Executive"]])
+  if (ids[key]) await db.sql("update profiles set branch = $2, title = $3 where id = $1", [ids[key], branch, title]);
 await db.sql(`do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'authenticator') then
     create role authenticator login noinherit password 'authenticator-local';
@@ -104,7 +110,7 @@ async function auth(req, res, url) {
     const body = await readJson(req);
     if (url.searchParams.get("grant_type") === "password") {
       const u = users[String(body.email ?? "").toLowerCase()];
-      if (!u || body.password !== DEMO_PASSWORD) return send(res, 400, { error: "invalid_grant", error_description: "Invalid login credentials", msg: "Invalid login credentials", code: "invalid_credentials" });
+      if (!u || body.password !== (u.password ?? DEMO_PASSWORD)) return send(res, 400, { error: "invalid_grant", error_description: "Invalid login credentials", msg: "Invalid login credentials", code: "invalid_credentials" });
       return send(res, 200, session(u));
     }
     if (url.searchParams.get("grant_type") === "refresh_token") {
@@ -116,7 +122,7 @@ async function auth(req, res, url) {
     const c = verify((req.headers.authorization ?? "").replace(/^Bearer /, ""));
     const u = c?.sub && byId(c.sub);
     if (!u) return send(res, 401, { msg: "Invalid token" });
-    if (req.method === "PUT") await readJson(req);
+    if (req.method === "PUT") { const b = await readJson(req); if (typeof b.password === "string" && b.password.length >= 6) u.password = b.password; }
     return send(res, 200, userObj(u));
   }
   if (path === "/logout") return send(res, 204, null);
@@ -141,6 +147,33 @@ http.createServer(async (req, res) => {
     if (url.pathname.startsWith("/auth/v1")) return await auth(req, res, url);
     if (url.pathname === "/functions/v1/dial")
       return await sendResponse(res, await handleDial(toRequest(req, url), { rpc }), cors);
+    if (url.pathname === "/functions/v1/invite")
+      return await sendResponse(res, await handleInvite(toRequest(req, url), {
+        allowOrigin: "*", rpc,
+        userRpc: async (jwt, fn, args) => {
+          const c = verify(jwt);
+          if (!c?.sub) return { data: null, error: { message: "Sign in first.", code: "42501" } };
+          const cl = await svc.connect();
+          try {
+            await cl.query("begin");
+            await cl.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: c.sub, role: "authenticated" })]);
+            await cl.query("set local role authenticated");
+            const names = Object.keys(args);
+            const r = await cl.query(`select public.${fn}(${names.map((n, i) => `${n} => $${i + 1}`).join(", ")}) as v`,
+                                     names.map((n) => (typeof args[n] === "object" ? JSON.stringify(args[n]) : args[n])));
+            await cl.query("commit");
+            return { data: r.rows[0].v, error: null };
+          } catch (e) { await cl.query("rollback").catch(() => {}); return { data: null, error: { message: e.message, code: e.code } }; }
+          finally { cl.release(); }
+        },
+        createUser: async (email, password, fullName) => {
+          if (users[email]) return { error: "User already registered" };
+          const id = randomUUID();
+          await db.sql("insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3)", [id, email, JSON.stringify({ full_name: fullName })]);
+          users[email] = { id, email, name: fullName, password };
+          return { id };
+        },
+      }));
     if (url.pathname === "/functions/v1/enquiry")
       return await sendResponse(res, await handleEnquiry(toRequest(req, url), {
         rpc, trustProxy: false, remoteAddr: req.socket.remoteAddress ?? null, maxBodyBytes: 20480, allowOrigin: "*" }));

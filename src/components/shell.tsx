@@ -3,16 +3,17 @@ import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import * as DM from "@radix-ui/react-dropdown-menu";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, CalendarCheck, IndianRupee, LogOut, MoreHorizontal, Search, Upload, UserCog, Users } from "lucide-react";
+import { Bell, CalendarCheck, IndianRupee, KeyRound, LogOut, MoreHorizontal, Search, Upload, UserCog, Users } from "lucide-react";
 import { toast } from "sonner";
 import { act, api } from "@/lib/api";
 import { useAuth, useMe } from "@/lib/auth";
-import { cfg, OPEN_STAGES, ROLE_LABEL } from "@/lib/config";
+import { BRANCHES, cfg, OPEN_STAGES, ROLE_LABEL } from "@/lib/config";
 import { ago, timeOf, todayISO } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 import { Avatar, Button, Chip, Dialog, Field, Input, Pick } from "./ui";
 import { CallProvider } from "./call-flow";
+import { PasswordForm } from "@/pages/SetPassword";
 
 interface NavItem { to: string; label: string; icon: typeof Users; count?: number; alert?: boolean }
 
@@ -154,7 +155,7 @@ function CheckIn() {
   const day = todayISO();
   const att = useQuery({ queryKey: ["attendance", me.id, day], queryFn: () => api.myAttendance(me.id, day) });
   const [open, setOpen] = useState(false);
-  const [place, setPlace] = useState("Office");
+  const [place, setPlace] = useState(me.branch ? branchPlace(me.branch) : "Office");
   const [other, setOther] = useState("");
   const [busy, setBusy] = useState(false);
   const a = att.data;
@@ -179,7 +180,7 @@ function CheckIn() {
       </DM.Root>
     );
   }
-  const PLACES = ["Office", "Client visit", "Seminar / event", "Work from home"];
+  const PLACES = [...(BRANCHES.length ? BRANCHES.map(branchPlace) : ["Office"]), ...cfg.team.checkInPlaces];
   return (
     <>
       <Button size="sm" variant="go" onClick={() => setOpen(true)}>Check in</Button>
@@ -232,7 +233,12 @@ function Alerts() {
 function UserMenu() {
   const me = useMe();
   const { signOut } = useAuth();
+  const [pw, setPw] = useState(false);
   return (
+    <>
+    <Dialog open={pw} onOpenChange={setPw} title="Change password" sub="At least 8 characters.">
+      <PasswordForm onDone={() => setPw(false)} />
+    </Dialog>
     <DM.Root>
       <DM.Trigger className="flex-none rounded-full outline-none lg:grid lg:size-[38px] lg:place-items-center lg:rounded-[9px] lg:border lg:border-line lg:text-muted lg:hover:bg-page" aria-label="Account">
         <Avatar initials={me.initials} owner={me.role === "owner"} className="lg:hidden" />
@@ -240,11 +246,16 @@ function UserMenu() {
       </DM.Trigger>
       <DM.Portal>
         <DM.Content align="end" sideOffset={6} className="z-50 min-w-[220px] rounded-xl border border-line bg-white p-1.5 shadow-xl">
-          <div className="px-3 py-2"><b className="block text-[13px]">{me.full_name}</b><span className="text-[11.5px] text-muted">{ROLE_LABEL[me.role]} · {me.email}</span></div>
+          <div className="px-3 py-2"><b className="block text-[13px]">{me.full_name}</b><span className="text-[11.5px] text-muted">{me.title || ROLE_LABEL[me.role]}{me.branch ? ` · ${me.branch}` : ""}<br />{me.email}</span></div>
           <DM.Separator className="my-1 h-px bg-line" />
+          <DM.Item onSelect={() => setPw(true)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium outline-none data-[highlighted]:bg-page"><KeyRound className="size-4" />Change password</DM.Item>
           <DM.Item onSelect={() => signOut()} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-bad outline-none data-[highlighted]:bg-bad-pale"><LogOut className="size-4" />Sign out</DM.Item>
         </DM.Content>
       </DM.Portal>
     </DM.Root>
+    </>
   );
 }
+
+/** "Head office" stays as it is; a branch reads "Surat office". */
+function branchPlace(b: string) { return /office/i.test(b) ? b : `${b} office`; }
