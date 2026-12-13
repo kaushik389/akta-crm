@@ -85,6 +85,6 @@ That regenerates `supabase/seed/settings.sql`; apply it to the database.
 ## Deploying the edge functions (later)
 
 - Deploy `dial` and `enquiry` with `--no-verify-jwt` (the token / public form are their own checks).
-- Deploy `invite` **with** JWT verification, and set `INVITE_ALLOW_ORIGIN` to the app's address.
-- Set `TRUST_PROXY=1` on `enquiry`: on Supabase the socket address is the platform gateway, and the visitor's address is in `x-forwarded-for`.
+- Deploy `invite` **with** JWT verification. It accepts calls only from https://akta-crm.vercel.app; set `INVITE_ALLOW_ORIGIN` (and `ENQUIRY_ALLOW_ORIGIN`) if the app moves to its own domain.
+- `enquiry` trusts `x-forwarded-for` by default (on Supabase the socket address is the platform gateway); set `TRUST_PROXY=0` to turn that off.
 - Keys go in Supabase secrets or `.env`, never in code or chat. See `.env.example`.

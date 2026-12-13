@@ -1,6 +1,6 @@
 // Supabase edge function: POST /functions/v1/invite (Team screen → Add).
 // Deploy WITH JWT verification: only a signed-in owner or admin gets past prepare_invite.
-// Set INVITE_ALLOW_ORIGIN to the app's address (for example https://crm.example.com).
+// Only the CRM's own address may call it; INVITE_ALLOW_ORIGIN overrides it (for example a custom domain).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { handleInvite } from "../_shared/invite-core.ts";
 
@@ -11,7 +11,7 @@ const err = (e: { message: string; code?: string } | null) => (e ? { message: e.
 
 Deno.serve((req) =>
   handleInvite(req, {
-    allowOrigin: Deno.env.get("INVITE_ALLOW_ORIGIN") ?? "null",
+    allowOrigin: Deno.env.get("INVITE_ALLOW_ORIGIN") ?? "https://akta-crm.vercel.app",
     userRpc: async (jwt, fn, args) => {
       const asUser = createClient(URL_, ANON, { auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${jwt}` } } });
       const { data, error } = await asUser.rpc(fn, args);
