@@ -17,6 +17,7 @@ const LeadProfile = lazy(() => import("./pages/LeadProfile"));
 const Investments = lazy(() => import("./pages/Investments"));
 const ImportPage = lazy(() => import("./pages/Import"));
 const Team = lazy(() => import("./pages/Team"));
+const Results = lazy(() => import("./pages/Results"));
 const Enquiry = lazy(() => import("./pages/Enquiry"));
 
 const qc = new QueryClient({ defaultOptions: { queries: { staleTime: 15_000, retry: 1, refetchOnWindowFocus: true } } });
@@ -36,6 +37,7 @@ function SignedIn() {
           <Route path="leads" element={<Leads />} />
           <Route path="leads/:id" element={<LeadProfile />} />
           <Route path="investments" element={<Investments />} />
+          {me.role !== "ops" && <Route path="results" element={<Results />} />}
           {isManager && <Route path="import" element={<ImportPage />} />}
           {isManager && <Route path="team" element={<Team />} />}
           <Route path="*" element={<Navigate to="/" replace />} />

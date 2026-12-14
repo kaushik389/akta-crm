@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import * as DM from "@radix-ui/react-dropdown-menu";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, CalendarCheck, IndianRupee, KeyRound, LogOut, MoreHorizontal, Search, Upload, UserCog, Users } from "lucide-react";
+import { BarChart3, Bell, CalendarCheck, IndianRupee, KeyRound, LogOut, MoreHorizontal, Search, Upload, UserCog, Users } from "lucide-react";
 import { toast } from "sonner";
 import { act, api } from "@/lib/api";
 import { useAuth, useMe } from "@/lib/auth";
@@ -35,6 +35,7 @@ function useNav(): NavItem[] {
   if (me.role !== "ops") items.push({ to: "/", label: "Today", icon: CalendarCheck, count: queue.data?.length, alert: true });
   items.push({ to: "/leads", label: "Leads", icon: Users, count: open.data });
   items.push({ to: "/investments", label: "Investments", icon: IndianRupee, count: (me.can_approve ? pending.data?.length : backOffice) || undefined, alert: true });
+  if (me.role !== "ops") items.push({ to: "/results", label: "Results", icon: BarChart3 });
   if (manager) {
     items.push({ to: "/import", label: "Import", icon: Upload });
     items.push({ to: "/team", label: "Team", icon: UserCog, count: team.data?.filter((p) => !p.is_active).length || undefined, alert: true });

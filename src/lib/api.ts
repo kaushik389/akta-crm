@@ -73,6 +73,13 @@ export interface MoneySummary {
   month: string; sip_per_month: number; sip_count: number; lumpsum: number; premium: number; loans: number;
   by_product: Record<string, number>; needs_approval: number;
 }
+export interface ResultRow {
+  user_id: string; full_name: string; initials: string; role: Role; title: string; branch: string;
+  calls: number; connected: number; talk_seconds: number; meetings_fixed: number; proposals: number; invested_moves: number;
+  money_entries: number; sip_per_month: number; lumpsum: number; premium: number; loans: number; pending_amount: number;
+  days_present: number; check_in_at: string | null; check_out_at: string | null; place: string;
+  open_leads: number; overdue: number; stuck: number; due_next: number; next_day: string | null; working_days: number; call_target: number;
+}
 export interface NoteRow { id: number; lead_id: number; call_id: number | null; by_user: string | null; outcome: string; note: string; tags: string[]; next_step: string; next_step_at: string | null; created_at: string }
 export interface CallRow { id: number; lead_id: number | null; user_id: string | null; at: string; seconds: number; connected: boolean; direction: string; outcome: string; status: string; summary: string; score: number | null }
 export interface HistoryRow { id: number; lead_id: number; stage: Stage; note: string; by_user: string | null; at: string }
@@ -87,6 +94,7 @@ export const api = {
   queue: (team: boolean) => rpc<QueueRow[]>("today_queue", { p_team: team }),
   stats: (team: boolean) => rpc<TodayStats>("today_stats", { p_team: team }),
   stuck: (team: boolean) => rpc<StuckRow[]>("stuck_leads", { p_team: team }),
+  results: (from: string, to: string, branch?: string) => rpc<ResultRow[]>("team_results", { p_from: from, p_to: to, p_branch: branch || null }),
   money: (month?: string, branch?: string) => rpc<MoneySummary>("money_summary", { p_month: month ?? null, p_branch: branch || null }),
 
   lead: (id: number) => q<LeadRow>(supabase.from("leads_list").select(LEAD_COLS).eq("id", id).single()),
